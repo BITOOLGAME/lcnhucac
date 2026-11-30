@@ -14,66 +14,89 @@
 .mode-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding:12px 15px;border:1px solid #29405b;border-radius:13px;background:#0e1c2b}.mode-banner strong{font-size:11px;letter-spacing:.8px}.mode-banner span{font-size:10px;color:var(--muted);margin-left:8px}.mode-state{font-size:9px;font-weight:950;letter-spacing:1px;padding:6px 10px;border-radius:99px;background:#15243b;color:#91a5c9;border:1px solid #30415e}.mode-state.on{background:#3a2a16;border-color:#85602b;color:#ffd58a}
 .panel{background:linear-gradient(150deg,#111a2e,#0c1221);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px #0003}.panel-head{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.panel-title{font-size:12px;font-weight:950;letter-spacing:1px}.panel-caption{font-size:10px;color:var(--muted);margin-top:5px}.updated{font-size:10px;color:var(--muted);white-space:nowrap}.table-wrap{overflow-x:hidden;overflow-y:auto;max-height:calc(100vh - 435px);min-height:240px}table{width:100%;border-collapse:collapse;min-width:0;table-layout:fixed;text-align:left}thead{position:sticky;top:0;z-index:2;background:#111a2e}th{font-size:9px;letter-spacing:.6px;color:#8294b9;padding:10px 9px;font-weight:900;text-transform:uppercase;border-bottom:1px solid var(--line)}td{padding:8px 9px;border-bottom:1px solid #1a2540;font-size:10px;color:#d8e3f8;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}th:nth-child(1){width:20%}th:nth-child(2){width:23%}th:nth-child(3){width:19%}th:nth-child(4){width:19%}th:nth-child(5){width:19%}tbody tr:hover{background:#18233b66}tr.next-row{background:linear-gradient(90deg,#10314a66,#18264a55);box-shadow:inset 3px 0 var(--cyan)}.session{color:#9defff;font-weight:900;font-variant-numeric:tabular-nums}.time{color:#8290ad;font-size:10px}.result{display:inline-flex;align-items:center;justify-content:center;min-width:48px;padding:5px 8px;border-radius:8px;font-size:9px;font-weight:950}.tai{background:#173c56;color:#65dfff;border:1px solid #286284}.xiu{background:#3b2349;color:#d6a2ff;border:1px solid #69418a}.pending{color:#ffce75;font-size:9px}.verify-ok{color:var(--green)}.verify-no{color:var(--red)}.muted{color:#74819c}.empty{padding:35px 15px;text-align:center;color:var(--muted);font-size:11px}.footer{display:flex;justify-content:space-between;gap:12px;color:#66738f;font-size:9px;margin-top:13px;padding:0 3px}
 .placeholder{max-width:650px;border:1px solid #4b3c2b;background:linear-gradient(145deg,#261f18,#121827);border-radius:20px;padding:25px}.placeholder h2{font-size:22px}.placeholder p{font-size:12px;color:#b2a48c;line-height:1.8;margin-top:10px}
-@media(max-width:650px){.shell{padding:15px 10px 26px}.topbar{margin-bottom:25px}.brand-name{font-size:16px}.pill{font-size:8px;padding:7px 9px}.cards{grid-template-columns:1fr}.game-card{min-height:195px;padding:20px}.card-icon{margin-bottom:18px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:11px;min-height:77px}.stat-value{font-size:21px}.table-hero{align-items:flex-start}.table-hero .headline{font-size:29px}.mode-box{min-width:105px;padding:9px}.table-wrap{max-height:calc(100vh - 460px)}th{font-size:8px;padding:9px 5px;letter-spacing:0}td{font-size:9px;padding:8px 5px}.result{min-width:0;padding:4px 6px;font-size:8px}.panel-head{padding:13px}.updated{font-size:9px}.footer{flex-direction:column}.back{padding:8px 10px}}
+@media(max-width:650px){.shell{padding:calc(18px + env(safe-area-inset-top)) 10px calc(28px + env(safe-area-inset-bottom))}.topbar{margin-bottom:25px}.brand-name{font-size:16px}.pill{font-size:8px;padding:7px 9px}.cards{grid-template-columns:1fr}.game-card{min-height:195px;padding:20px}.card-icon{margin-bottom:18px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:11px;min-height:77px}.stat-value{font-size:21px}.table-hero{align-items:flex-start}.table-hero .headline{font-size:29px}.mode-box{min-width:105px;padding:9px}.table-wrap{max-height:none;min-height:0;overflow:visible}table{table-layout:fixed;width:100%}th:nth-child(2),td:nth-child(2){display:none}th:nth-child(1){width:29%}th:nth-child(3){width:23%}th:nth-child(4){width:23%}th:nth-child(5){width:25%}th{font-size:8px;padding:10px 4px;letter-spacing:0}td{font-size:9px;padding:10px 4px}.result{min-width:0;padding:5px 6px;font-size:8px}.panel-head{padding:14px 12px;align-items:flex-start}.panel-caption{font-size:9px}.updated{font-size:8px;white-space:normal;text-align:right}.footer{flex-direction:column}.back{padding:8px 10px}}
+
+/* Giao diện chọn công cụ theo mẫu tham chiếu */
+.select-heading{margin:4px 0 22px}.select-title{font-size:27px;font-weight:850;letter-spacing:-.5px}.select-sub{font-size:12px;color:#a99db4;margin-top:7px}
+.game-cards{display:grid;grid-template-columns:minmax(0,520px);max-width:600px}.table-cards{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;gap:18px}
+.showcase-card{position:relative;overflow:hidden;padding:22px 22px 20px;border:2px solid #594365;border-radius:28px;background:linear-gradient(145deg,#30213d 0%,#241b34 58%,#211b30 100%);box-shadow:0 18px 42px #09061070;min-height:0}
+.showcase-icon{width:86px;height:86px;border-radius:22px;border:2px solid #69566f;background:linear-gradient(145deg,#f7f4fa,#d7cbdc);display:grid;place-items:center;color:#7b351c;font-size:29px;font-weight:1000;letter-spacing:-2px;text-shadow:0 2px 0 #ffcf58;box-shadow:inset 0 0 0 5px #211b30,0 8px 18px #08050c66}
+.showcase-tags{display:flex;align-items:center;gap:18px;margin-top:18px}.tag-game{background:#594366;color:#f5eafa;border-radius:13px;padding:7px 12px;font-size:13px;font-weight:850}.tag-hot{font-size:14px;font-weight:950;color:#f4b5dc;letter-spacing:1px}
+.showcase-title{font-size:23px;font-weight:900;letter-spacing:-.5px;margin-top:10px}.showcase-ready{display:flex;align-items:center;gap:9px;font-size:15px;color:#d9cddd;margin-top:24px}.showcase-ready i{width:12px;height:12px;border-radius:50%;background:#7dd8bf;display:block}.showcase-ready.wait-ready i{background:#e5b76e}.showcase-ready.wait-ready{color:#d9c4a7}
+.showcase-button{width:100%;margin-top:18px;border:2px solid #a44bba;border-radius:60px;padding:14px 15px;background:linear-gradient(105deg,#bd268d,#823ac0);color:white;font-size:16px;font-weight:950;letter-spacing:1px;box-shadow:0 12px 28px #9e35b74a}
+.showcase-button span{font-size:22px;margin-left:8px;vertical-align:-2px}
+.table-card{min-height:0;padding:20px}.table-card .showcase-icon{width:72px;height:72px;font-size:21px}.hu-icon{background:linear-gradient(145deg,#f5dfb7,#b98149);color:#563018}.md5-icon{background:linear-gradient(145deg,#d6d9fa,#888bd5);color:#242653}.table-card .showcase-tags{margin-top:22px}.table-card .showcase-title{font-size:23px}.table-card .showcase-ready{font-size:13px;margin-top:20px}.table-card .showcase-button{font-size:14px;padding:13px 10px;margin-top:17px}
+.page-back{margin:2px 0 18px}.history-top{display:flex;align-items:center;gap:16px;margin:4px 0 18px}.history-back{border:1px solid #55465c;border-radius:12px;background:#251d30;color:#f1eaf3;padding:11px 15px;font-size:13px;font-weight:800}.history-name{font-size:19px;font-weight:900;color:#eee7f0}.copyright{text-align:center;color:#8f8495;font-size:11px;margin:18px 0 4px}
+#md5View .panel{border-color:#3c3147;background:#171321;box-shadow:none}#md5View .panel-head{display:none}#md5View thead{background:#20192a}#md5View th{color:#aa9bb4;border-color:#3b3045}#md5View td{border-color:#30273a}#md5View .session{color:#e4c8e8}#md5View .tai{background:#263c48;color:#9de0e8;border-color:#41616d}#md5View .xiu{background:#49334f;color:#e3b7ec;border-color:#74527c}
+
 </style>
 </head>
 <body>
 <main class="shell">
-<header class="topbar">
- <div class="brand"><div class="logo">N</div><div><div class="brand-name">NOVA <span style="color:var(--cyan)">VN</span></div><div class="brand-sub">NEON PREDICTION SYSTEM</div></div></div>
- <div class="top-right"><div class="pill"><i class="dot"></i> SYSTEM ONLINE</div><button class="back" id="backBtn">← Quay lại</button></div>
-</header>
+
 
 <section class="view active" id="gameView">
- <div class="section-top"><div class="eyebrow">WELCOME TO NOVA VN PRO</div><h1 class="headline">Chọn <span>Game</span></h1><p class="subline">Trung tâm lựa chọn trò chơi. Chọn một hệ thống để truy cập các bàn đang được tích hợp.</p></div>
- <div class="cards">
-  <article class="game-card lc"><span class="status-tag">2 TABLES</span><div class="card-icon">79</div><div class="card-kicker">GAME SYSTEM / 01</div><div class="card-title">LC79</div><p class="card-desc">Hệ thống LC79 với hai bàn riêng biệt: Hũ và MD5.</p><button class="card-action" id="enterLC">TRUY CẬP LC79 <span>→</span></button></article>
+ <div class="select-heading"><div class="select-title">Chọn trò chơi</div><div class="select-sub">Chọn công cụ muốn truy cập</div></div>
+ <div class="cards game-cards">
+  <article class="showcase-card">
+   <div class="showcase-icon">LC79</div>
+   <div class="showcase-tags"><span class="tag-game">Tài Xỉu</span><span class="tag-hot">HOT</span></div>
+   <div class="showcase-title">LC79 Tài Xỉu</div>
+   <div class="showcase-ready"><i></i>Sẵn sàng truy cập</div>
+   <button class="showcase-button" id="enterLC">TRUY CẬP NGAY <span>↗</span></button>
+  </article>
  </div>
 </section>
 
 <section class="view" id="tableView">
+ <button class="history-back page-back" id="tableBack">← Quay lại</button>
  <div class="breadcrumb">NOVA VN <span>/</span> <b>LC79</b> <span>/ CHỌN BÀN</span></div>
- <div class="section-top"><div class="eyebrow">LC79 · TABLE SELECTOR</div><h1 class="headline">Chọn <span>Bàn Chơi</span></h1><p class="subline">LC79 hiện có hai bàn. Chọn bàn Hũ hoặc MD5 để mở giao diện tương ứng.</p></div>
- <div class="cards">
-  <article class="game-card"><span class="status-tag wait">CHƯA CÓ API</span><div class="card-icon gold">HŨ</div><div class="card-kicker">LC79 TABLE / 01</div><div class="card-title">BÀN HŨ</div><p class="card-desc">Khu vực dành cho dữ liệu và lịch sử bàn Hũ. API sẽ được kết nối sau.</p><button class="card-action gold" id="enterHu">XEM TRẠNG THÁI <span>→</span></button></article>
-  <article class="game-card lc"><span class="status-tag">API READY</span><div class="card-icon">MD5</div><div class="card-kicker">LC79 TABLE / 02</div><div class="card-title">BÀN MD5</div><p class="card-desc">Theo dõi phiên, dự đoán và xác minh kết quả từ API LC79 MD5.</p><button class="card-action" id="enterMD5">TRUY CẬP MD5 <span>→</span></button></article>
+ <div class="select-heading"><div class="select-title">LC79 · Chọn bàn</div><div class="select-sub">Chọn bàn muốn mở</div></div>
+ <div class="cards table-cards">
+  <article class="showcase-card table-card">
+   <div class="showcase-icon hu-icon">HŨ</div>
+   <div class="showcase-tags"><span class="tag-game">Tài Xỉu</span><span class="tag-hot">BÀN 01</span></div>
+   <div class="showcase-title">LC79 Bàn Hũ</div>
+   <div class="showcase-ready wait-ready"><i></i>Đang chờ API</div>
+   <button class="showcase-button" id="enterHu">TRUY CẬP NGAY <span>↗</span></button>
+  </article>
+  <article class="showcase-card table-card">
+   <div class="showcase-icon md5-icon">MD5</div>
+   <div class="showcase-tags"><span class="tag-game">Tài Xỉu</span><span class="tag-hot">BÀN 02</span></div>
+   <div class="showcase-title">LC79 Bàn MD5</div>
+   <div class="showcase-ready"><i></i>Sẵn sàng truy cập</div>
+   <button class="showcase-button" id="enterMD5">TRUY CẬP NGAY <span>↗</span></button>
+  </article>
  </div>
 </section>
 
 <section class="view" id="huView">
+ <button class="history-back page-back" id="huBack">← Quay lại</button>
  <div class="breadcrumb">NOVA VN <span>/</span> LC79 <span>/</span> <b>BÀN HŨ</b></div>
  <div class="eyebrow">LC79 · TABLE 01</div><h1 class="headline">Bàn <span>Hũ</span></h1>
  <div class="placeholder" style="margin-top:22px"><h2>Đang chờ tích hợp API</h2><p>Bàn Hũ đã được tạo sẵn trong giao diện chọn bàn. Hiện chưa có API Hũ nên hệ thống chưa tải dữ liệu, không tạo dự đoán hoặc kết quả giả. Khi có API, có thể kết nối vào khu vực này.</p></div>
 </section>
 
 <section class="view" id="md5View">
- <div class="breadcrumb">NOVA VN <span>/</span> LC79 <span>/</span> <b>BÀN MD5</b></div>
- <div class="table-hero"><div><div class="eyebrow">LC79 · TABLE 02</div><h1 class="headline">Bàn <span>MD5</span></h1><p class="subline">Dữ liệu phiên được đồng bộ tự động từ API LC79 MD5.</p></div><div class="mode-box"><small>ACTIVE TABLE</small><strong>LC79 / MD5</strong></div></div>
- <div class="stats">
-  <div class="stat"><div class="stat-label">Tổng phiên tải về</div><div class="stat-value cyan" id="totalCount">—</div></div>
-  <div class="stat"><div class="stat-label">Đang chờ</div><div class="stat-value" id="pendingCount">—</div></div>
-  <div class="stat"><div class="stat-label">Đúng xác minh</div><div class="stat-value green" id="winCount">—</div></div>
-  <div class="stat"><div class="stat-label">Sai xác minh</div><div class="stat-value red" id="lossCount">—</div></div>
- </div>
- <div class="mode-banner"><div><strong>CHẾ ĐỘ ĐẢO TỰ ĐỘNG</strong><span id="modeDescription">Tự bật sau 2 ván thua liên tiếp.</span></div><div class="mode-state" id="modeState">ĐANG TẮT</div></div>
- <section class="panel"><div class="panel-head"><div><div class="panel-title">LỊCH SỬ PHIÊN LC79 MD5</div><div class="panel-caption">Phiên mới nhất hiển thị ở đầu danh sách</div></div><div class="updated" id="lastUpdate">Đang kết nối…</div></div>
- <div class="table-wrap"><table><thead><tr><th>Phiên</th><th>Thời gian</th><th>Dự đoán</th><th>Kết quả</th><th>Xác minh</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="empty">Đang tải dữ liệu LC79 MD5…</td></tr></tbody></table></div></section>
- <div class="footer"><span>✦ NOVA VN PRO · LC79 MD5</span><span>Tự động cập nhật mỗi 8 giây</span></div>
+ <div class="history-top"><button class="history-back" id="historyBack">← Quay lại</button><div class="history-name">Lịch sử LC79 MD5</div></div>
+ <section class="panel"><div class="table-wrap"><table><thead><tr><th>Phiên</th><th>Thời gian</th><th>Dự đoán</th><th>Kết quả</th><th>Xác minh</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="empty">Đang tải lịch sử…</td></tr></tbody></table></div></section>
+ <div class="copyright">Bản quyền © NOVA VN</div>
 </section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let currentView='gameView', timer=null, busy=false;
+let currentView='gameView', busy=false;
 function showView(id){
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
- currentView=id; $('backBtn').style.display=id==='gameView'?'none':'inline-block';
- if(timer){clearInterval(timer);timer=null;}
- if(id==='md5View'){loadData();timer=setInterval(loadData,8000);}
+ currentView=id;
+ if(id==='md5View'){loadData();}
 }
 $('enterLC').onclick=()=>showView('tableView');
+$('tableBack').onclick=()=>showView('gameView');
+$('huBack').onclick=()=>showView('tableView');
 $('enterMD5').onclick=()=>showView('md5View');
 $('enterHu').onclick=()=>showView('huView');
-$('backBtn').onclick=()=>showView(currentView==='md5View'||currentView==='huView'?'tableView':'gameView');
+$('historyBack').onclick=()=>showView('tableView');
 
 function sideClass(value){return value==='Tài'?'tai':value==='Xỉu'?'xiu':'';}
 function renderRows(rows){
@@ -82,7 +105,7 @@ function renderRows(rows){
  tbody.replaceChildren(...rows.map(row=>{
   const tr=document.createElement('tr');if(row.isNext)tr.className='next-row';
   const pred=row.prediction?`<span class="result ${sideClass(row.prediction)}">${row.prediction}${row.isReverse?' ↶':''}</span>`:'<span class="muted">—</span>';
-  const cells=[`<span class="session">#${row.phien??'—'}</span>`,`<span class="time">${row.time||'—'}</span>`,pred,row.isNext?'<span class="pending">ĐANG CHỜ</span>':row.result?`<span class="result ${sideClass(row.result)}">${row.result}</span>`:'<span class="muted">—</span>',row.isNext?'<span class="pending">◷ Chờ kết quả</span>':row.verify==='Đúng'?'<b class="verify-ok">✓ Đúng</b>':row.verify==='Sai'?'<b class="verify-no">✕ Sai</b>':'<span class="muted">—</span>'];
+  const cells=[`<span class="session">#${row.phien??'—'}</span>`,`<span class="time">${row.time||'—'}</span>`,pred,row.isNext?'<span class="pending">ĐANG CHỜ</span>':row.result?`<span class="result ${sideClass(row.result)}">${row.result}</span>`:'<span class="muted">—</span>',row.isNext?'<span class="pending">◷ Chờ</span>':row.verify==='Đúng'?'<b class="verify-ok">✓ Đúng</b>':row.verify==='Sai'?'<b class="verify-no">✕ Sai</b>':'<span class="muted">—</span>'];
   cells.forEach(html=>{const td=document.createElement('td');td.innerHTML=html;tr.appendChild(td);});return tr;
  }));
 }
@@ -91,13 +114,9 @@ async function loadData(){
  try{
   const res=await fetch('/api/data',{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);
   const data=await res.json();renderRows(data.rows||[]);
-  $('totalCount').textContent=data.stats?.total??'—';$('pendingCount').textContent=data.stats?.pending??'—';
-  $('winCount').textContent=data.stats?.wins??'—';$('lossCount').textContent=data.stats?.losses??'—';
-  const on=!!data.reverseMode?.active;$('modeState').textContent=on?'ĐANG BẬT':'ĐANG TẮT';$('modeState').classList.toggle('on',on);
-  $('modeDescription').textContent=on?`Đang đảo · ${data.reverseMode.lossesInReverse||0}/2 ván thua để tự tắt.`:'Tự bật sau 2 ván thua liên tiếp.';
-  $('lastUpdate').textContent='Cập nhật '+new Date().toLocaleTimeString('vi-VN');
- }catch(e){$('lastUpdate').textContent='Mất kết nối · thử lại sau';}
- finally{busy=false;}
+ }catch(e){
+  $('rows').innerHTML='<tr><td colspan="5" class="empty">Chưa kết nối được dữ liệu LC79 MD5.</td></tr>';
+ }finally{busy=false;}
 }
 </script>
 </body></html>

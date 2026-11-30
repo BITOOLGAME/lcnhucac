@@ -157,15 +157,23 @@ async function getDashboard() {
     isCorrect: null, isNext: true, isReverse: !!nextEntry.isReverse
   }];
 
-  for (const item of history.slice(0, MAX_SESSIONS)) {
+  // Chỉ hiển thị phiên đã có dự đoán được lưu.
+  // Các phiên lịch sử chưa từng có dự đoán sẽ không xuất hiện dưới dạng dấu gạch.
+  const predictedHistory = history
+    .filter(item => {
+      const entry = store.predictions[item.phien];
+      return !!(entry && (typeof entry === 'string' || (typeof entry === 'object' && entry.prediction)));
+    })
+    .slice(0, MAX_SESSIONS);
+
+  for (const item of predictedHistory) {
     const entry = store.predictions[item.phien];
-    const prediction = entry && typeof entry === 'object' ? entry.prediction
-      : typeof entry === 'string' ? entry : null;
-    const isCorrect = prediction ? prediction === item.result : null;
+    const prediction = typeof entry === 'object' ? entry.prediction : entry;
+    const isCorrect = prediction === item.result;
     rows.push({
       game: 'LC79 MD5', phien: item.phien, time: formatTime(item.time),
       prediction, result: item.result,
-      verify: isCorrect === null ? null : (isCorrect ? 'Đúng' : 'Sai'),
+      verify: isCorrect ? 'Đúng' : 'Sai',
       isCorrect, isNext: false, isReverse: !!(entry && entry.isReverse)
     });
   }
@@ -199,4 +207,21 @@ app.get('/api/data', async (_req, res) => {
 
 app.get('/health', (_req, res) => res.json({ ok: true, game: 'LC79', tables: ['HU', 'MD5'] }));
 app.get('*', (_req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+let backgroundRefreshBusy = false;
+async function backgroundRefresh() {
+  if (backgroundRefreshBusy) return;
+  backgroundRefreshBusy = true;
+  try {
+    await getDashboard();
+  } catch (error) {
+    console.error('Tự động cập nhật LC79 MD5 thất bại:', error.message);
+  } finally {
+    backgroundRefreshBusy = false;
+  }
+}
+
+// Backend tự đồng bộ ngay khi khởi động và tiếp tục chạy dù không có người mở giao diện.
+backgroundRefresh();
+setInterval(backgroundRefresh, 8000);
+
 app.listen(PORT, () => console.log(`NOVA VN PRO · LC79 (HU placeholder + MD5) running on port ${PORT}`));
