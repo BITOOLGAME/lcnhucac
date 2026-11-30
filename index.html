@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080b16"><title>NOVA VN PRO</title>
+<meta name="theme-color" content="#101114"><title>NOVA VN PRO</title>
 <style>
 :root{color-scheme:dark;--bg:#080b16;--panel:#111a2e;--line:#243250;--cyan:#43e6ff;--blue:#647bff;--violet:#a78bfa;--green:#39e6a1;--red:#ff6685;--gold:#ffcb72;--muted:#8593b1;--text:#edf4ff}
 *{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;background:radial-gradient(ellipse at 12% -10%,#17294b 0,transparent 38%),radial-gradient(ellipse at 100% 10%,#201447 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}
@@ -28,6 +28,47 @@
 .table-card{min-height:0;padding:20px}.table-card .showcase-icon{width:72px;height:72px;font-size:21px}.hu-icon{background:linear-gradient(145deg,#f5dfb7,#b98149);color:#563018}.md5-icon{background:linear-gradient(145deg,#d6d9fa,#888bd5);color:#242653}.table-card .showcase-tags{margin-top:22px}.table-card .showcase-title{font-size:23px}.table-card .showcase-ready{font-size:13px;margin-top:20px}.table-card .showcase-button{font-size:14px;padding:13px 10px;margin-top:17px}
 .page-back{margin:2px 0 18px}.history-top{display:flex;align-items:center;gap:16px;margin:4px 0 18px}.history-back{border:1px solid #55465c;border-radius:12px;background:#251d30;color:#f1eaf3;padding:11px 15px;font-size:13px;font-weight:800}.history-name{font-size:19px;font-weight:900;color:#eee7f0}.copyright{text-align:center;color:#8f8495;font-size:11px;margin:18px 0 4px}
 #md5View .panel{border-color:#3c3147;background:#171321;box-shadow:none}#md5View .panel-head{display:none}#md5View thead{background:#20192a}#md5View th{color:#aa9bb4;border-color:#3b3045}#md5View td{border-color:#30273a}#md5View .session{color:#e4c8e8}#md5View .tai{background:#263c48;color:#9de0e8;border-color:#41616d}#md5View .xiu{background:#49334f;color:#e3b7ec;border-color:#74527c}
+
+
+/* NOVA - giao diện tối giản, ít màu */
+:root{color-scheme:dark;--bg:#101114;--panel:#191a1e;--line:#303238;--cyan:#d5d7dc;--blue:#aeb2ba;--violet:#b8bbc2;--green:#b9c2bd;--red:#d0b9b9;--gold:#c9c0ad;--muted:#92959d;--text:#f0f0f1}
+body{background:#101114;color:#f0f0f1}
+.select-title,.history-name{color:#f0f0f1}
+.select-sub{color:#999ca4}
+.showcase-card{background:#191a1e;border:1px solid #36383e;border-radius:18px;box-shadow:none}
+.showcase-card:hover{transform:translateY(-1px);border-color:#555860;box-shadow:none}
+.showcase-icon{background:#282a30;border:1px solid #454850;box-shadow:none;color:#e7e8eb;text-shadow:none;border-radius:17px}
+.hu-icon,.md5-icon{background:#282a30;color:#e7e8eb}
+.showcase-tags{gap:10px}
+.tag-game{background:#303238;color:#e1e2e5;border-radius:7px;padding:6px 10px;font-size:12px}
+.tag-hot{color:#b9bbc1;font-size:11px}
+.showcase-title{color:#f1f1f2}
+.showcase-ready{color:#b9bbc1;font-size:13px}
+.showcase-ready i{width:8px;height:8px;background:#9da39f}
+.showcase-ready.wait-ready i{background:#aaa39a}
+.showcase-button{background:#303238;border:1px solid #50535b;color:#f4f4f5;border-radius:10px;box-shadow:none;font-size:14px;font-weight:800;padding:13px 14px;letter-spacing:.3px}
+.showcase-button:hover{background:#3a3c43}
+.table-card .showcase-button{font-size:13px}
+.history-back{background:#202126;border:1px solid #3c3e44;color:#e8e8ea;border-radius:9px}
+#md5View .panel{background:#191a1e;border:1px solid #303238;border-radius:12px}
+#md5View thead{background:#202126}
+#md5View th{color:#aeb1b8;border-color:#34363c}
+#md5View td{color:#dedfe2;border-color:#2b2d32}
+#md5View .session{color:#ececef}
+#md5View .tai,#md5View .xiu{background:#303238;color:#ededee;border:1px solid #4a4d54}
+#md5View .verify-ok{color:#c1cbc5}
+#md5View .verify-no{color:#d1baba}
+#md5View .pending{color:#c8c3b8}
+.copyright{color:#777a82}
+.empty{color:#92959d}
+@media(max-width:650px){
+ .showcase-card{padding:18px;border-radius:16px}
+ .showcase-icon{width:66px;height:66px;font-size:21px}
+ .showcase-title{font-size:21px}
+ .showcase-ready{margin-top:18px;font-size:12px}
+ .showcase-button{margin-top:14px;padding:12px;font-size:13px}
+ .table-card{padding:17px}
+}
 
 </style>
 </head>
