@@ -1,163 +1,323 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101114"><title>NOVA VN PRO</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>NOVA VN PRO · LC79</title>
 <style>
-:root{color-scheme:dark;--bg:#080b16;--panel:#111a2e;--line:#243250;--cyan:#43e6ff;--blue:#647bff;--violet:#a78bfa;--green:#39e6a1;--red:#ff6685;--gold:#ffcb72;--muted:#8593b1;--text:#edf4ff}
-*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;background:radial-gradient(ellipse at 12% -10%,#17294b 0,transparent 38%),radial-gradient(ellipse at 100% 10%,#201447 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}
-.shell{width:min(1120px,100%);margin:auto;padding:22px 20px 36px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#1ddcf5,#647bff 65%,#a78bfa);color:#07101d;font-weight:950;font-size:20px;box-shadow:0 0 28px #43e6ff45}.brand-name{font-size:18px;font-weight:950;letter-spacing:2px}.brand-sub{font-size:9px;color:var(--muted);letter-spacing:2.5px;margin-top:3px}.top-right{display:flex;align-items:center;gap:9px}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #25415a;background:#0e1c2b;color:#9ceeff;border-radius:99px;padding:8px 12px;font-size:10px;font-weight:850;letter-spacing:.7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}.back,.refresh{border:1px solid #314263;color:#d9e7ff;background:#121b30;border-radius:11px;padding:9px 13px;font-size:11px;font-weight:850}.back{display:none}
-.view{display:none}.view.active{display:block}.eyebrow{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:2.7px;margin-bottom:10px}.headline{font-size:clamp(28px,5vw,46px);letter-spacing:-1.7px;line-height:1.06}.headline span{color:var(--cyan)}.subline{color:var(--muted);font-size:12px;line-height:1.7;margin-top:11px;max-width:560px}
-.section-top{margin-bottom:27px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:820px}.game-card{position:relative;overflow:hidden;min-height:220px;padding:24px;border-radius:22px;border:1px solid #2b4164;background:linear-gradient(145deg,#142542,#10172b 70%);box-shadow:0 22px 55px #0004;transition:.2s}.game-card:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-85px;top:-100px;background:#43e6ff18;filter:blur(2px)}.game-card:hover{transform:translateY(-3px);border-color:#4c8cae;box-shadow:0 25px 60px #0006,0 0 30px #43e6ff12}.game-card.lc{background:linear-gradient(145deg,#142a46,#151b39 70%)}.card-icon{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-size:22px;font-weight:950;color:#06121c;background:linear-gradient(135deg,var(--cyan),#7a8bff);box-shadow:0 0 25px #43e6ff35;margin-bottom:25px}.card-icon.gold{background:linear-gradient(135deg,#ffd985,#ff9d62);color:#251507;box-shadow:0 0 25px #ffbf5b35}.card-kicker{font-size:9px;color:#91a4c9;letter-spacing:2px;font-weight:900}.card-title{font-size:24px;font-weight:950;letter-spacing:1px;margin-top:6px}.card-desc{font-size:11px;color:#9aa9c5;margin-top:8px;max-width:300px;line-height:1.6}.card-action{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:10px 14px;border-radius:11px;background:#1b4560;color:#baf5ff;font-size:10px;font-weight:950;letter-spacing:1px;border:1px solid #2c6a85}.card-action.gold{background:#49331d;color:#ffdfa2;border-color:#76532d}.card-disabled{opacity:.78}.status-tag{position:absolute;right:18px;top:18px;border:1px solid #31506b;background:#0d1b2b;color:#8fe8ff;padding:6px 9px;border-radius:99px;font-size:8px;font-weight:900;letter-spacing:1px}.status-tag.wait{border-color:#73532b;color:#ffd58a;background:#2b2115}
-.breadcrumb{display:flex;align-items:center;gap:8px;color:#8090ad;font-size:10px;font-weight:800;letter-spacing:1px;margin-bottom:17px}.breadcrumb b{color:#c5f5ff}.table-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}.table-hero .headline{font-size:36px}.mode-box{border:1px solid #3a4c7a;border-radius:14px;padding:11px 14px;background:linear-gradient(135deg,#162747,#201c45);min-width:142px}.mode-box small{display:block;font-size:8px;color:#9aa9cc;letter-spacing:1.5px}.mode-box strong{display:block;color:#b8f5ff;font-size:14px;letter-spacing:1px;margin-top:4px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:15px}.stat{background:linear-gradient(145deg,#121b30,#0d1425);border:1px solid var(--line);border-radius:15px;padding:14px 15px;min-height:85px}.stat-label{font-size:9px;color:var(--muted);letter-spacing:1px;font-weight:850;text-transform:uppercase}.stat-value{font-size:24px;font-weight:950;margin-top:8px}.cyan{color:var(--cyan)}.green{color:var(--green)}.red{color:var(--red)}.gold-text{color:var(--gold)}
-.mode-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding:12px 15px;border:1px solid #29405b;border-radius:13px;background:#0e1c2b}.mode-banner strong{font-size:11px;letter-spacing:.8px}.mode-banner span{font-size:10px;color:var(--muted);margin-left:8px}.mode-state{font-size:9px;font-weight:950;letter-spacing:1px;padding:6px 10px;border-radius:99px;background:#15243b;color:#91a5c9;border:1px solid #30415e}.mode-state.on{background:#3a2a16;border-color:#85602b;color:#ffd58a}
-.panel{background:linear-gradient(150deg,#111a2e,#0c1221);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px #0003}.panel-head{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.panel-title{font-size:12px;font-weight:950;letter-spacing:1px}.panel-caption{font-size:10px;color:var(--muted);margin-top:5px}.updated{font-size:10px;color:var(--muted);white-space:nowrap}.table-wrap{overflow-x:hidden;overflow-y:auto;max-height:calc(100vh - 435px);min-height:240px}table{width:100%;border-collapse:collapse;min-width:0;table-layout:fixed;text-align:left}thead{position:sticky;top:0;z-index:2;background:#111a2e}th{font-size:9px;letter-spacing:.6px;color:#8294b9;padding:10px 9px;font-weight:900;text-transform:uppercase;border-bottom:1px solid var(--line)}td{padding:8px 9px;border-bottom:1px solid #1a2540;font-size:10px;color:#d8e3f8;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}th:nth-child(1){width:20%}th:nth-child(2){width:23%}th:nth-child(3){width:19%}th:nth-child(4){width:19%}th:nth-child(5){width:19%}tbody tr:hover{background:#18233b66}tr.next-row{background:linear-gradient(90deg,#10314a66,#18264a55);box-shadow:inset 3px 0 var(--cyan)}.session{color:#9defff;font-weight:900;font-variant-numeric:tabular-nums}.time{color:#8290ad;font-size:10px}.result{display:inline-flex;align-items:center;justify-content:center;min-width:48px;padding:5px 8px;border-radius:8px;font-size:9px;font-weight:950}.tai{background:#173c56;color:#65dfff;border:1px solid #286284}.xiu{background:#3b2349;color:#d6a2ff;border:1px solid #69418a}.pending{color:#ffce75;font-size:9px}.verify-ok{color:var(--green)}.verify-no{color:var(--red)}.muted{color:#74819c}.empty{padding:35px 15px;text-align:center;color:var(--muted);font-size:11px}.footer{display:flex;justify-content:space-between;gap:12px;color:#66738f;font-size:9px;margin-top:13px;padding:0 3px}
-.placeholder{max-width:650px;border:1px solid #4b3c2b;background:linear-gradient(145deg,#261f18,#121827);border-radius:20px;padding:25px}.placeholder h2{font-size:22px}.placeholder p{font-size:12px;color:#b2a48c;line-height:1.8;margin-top:10px}
-@media(max-width:650px){.shell{padding:calc(18px + env(safe-area-inset-top)) 10px calc(28px + env(safe-area-inset-bottom))}.topbar{margin-bottom:25px}.brand-name{font-size:16px}.pill{font-size:8px;padding:7px 9px}.cards{grid-template-columns:1fr}.game-card{min-height:195px;padding:20px}.card-icon{margin-bottom:18px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:11px;min-height:77px}.stat-value{font-size:21px}.table-hero{align-items:flex-start}.table-hero .headline{font-size:29px}.mode-box{min-width:105px;padding:9px}.table-wrap{max-height:none;min-height:0;overflow:visible}table{table-layout:fixed;width:100%}th:nth-child(2),td:nth-child(2){display:none}th:nth-child(1){width:29%}th:nth-child(3){width:23%}th:nth-child(4){width:23%}th:nth-child(5){width:25%}th{font-size:8px;padding:10px 4px;letter-spacing:0}td{font-size:9px;padding:10px 4px}.result{min-width:0;padding:5px 6px;font-size:8px}.panel-head{padding:14px 12px;align-items:flex-start}.panel-caption{font-size:9px}.updated{font-size:8px;white-space:normal;text-align:right}.footer{flex-direction:column}.back{padding:8px 10px}}
-
-/* Giao diện chọn công cụ theo mẫu tham chiếu */
-.select-heading{margin:4px 0 22px}.select-title{font-size:27px;font-weight:850;letter-spacing:-.5px}.select-sub{font-size:12px;color:#a99db4;margin-top:7px}
-.game-cards{display:grid;grid-template-columns:minmax(0,520px);max-width:600px}.table-cards{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;gap:18px}
-.showcase-card{position:relative;overflow:hidden;padding:22px 22px 20px;border:2px solid #594365;border-radius:28px;background:linear-gradient(145deg,#30213d 0%,#241b34 58%,#211b30 100%);box-shadow:0 18px 42px #09061070;min-height:0}
-.showcase-icon{width:86px;height:86px;border-radius:22px;border:2px solid #69566f;background:linear-gradient(145deg,#f7f4fa,#d7cbdc);display:grid;place-items:center;color:#7b351c;font-size:29px;font-weight:1000;letter-spacing:-2px;text-shadow:0 2px 0 #ffcf58;box-shadow:inset 0 0 0 5px #211b30,0 8px 18px #08050c66}
-.showcase-tags{display:flex;align-items:center;gap:18px;margin-top:18px}.tag-game{background:#594366;color:#f5eafa;border-radius:13px;padding:7px 12px;font-size:13px;font-weight:850}.tag-hot{font-size:14px;font-weight:950;color:#f4b5dc;letter-spacing:1px}
-.showcase-title{font-size:23px;font-weight:900;letter-spacing:-.5px;margin-top:10px}.showcase-ready{display:flex;align-items:center;gap:9px;font-size:15px;color:#d9cddd;margin-top:24px}.showcase-ready i{width:12px;height:12px;border-radius:50%;background:#7dd8bf;display:block}.showcase-ready.wait-ready i{background:#e5b76e}.showcase-ready.wait-ready{color:#d9c4a7}
-.showcase-button{width:100%;margin-top:18px;border:2px solid #a44bba;border-radius:60px;padding:14px 15px;background:linear-gradient(105deg,#bd268d,#823ac0);color:white;font-size:16px;font-weight:950;letter-spacing:1px;box-shadow:0 12px 28px #9e35b74a}
-.showcase-button span{font-size:22px;margin-left:8px;vertical-align:-2px}
-.table-card{min-height:0;padding:20px}.table-card .showcase-icon{width:72px;height:72px;font-size:21px}.hu-icon{background:linear-gradient(145deg,#f5dfb7,#b98149);color:#563018}.md5-icon{background:linear-gradient(145deg,#d6d9fa,#888bd5);color:#242653}.table-card .showcase-tags{margin-top:22px}.table-card .showcase-title{font-size:23px}.table-card .showcase-ready{font-size:13px;margin-top:20px}.table-card .showcase-button{font-size:14px;padding:13px 10px;margin-top:17px}
-.page-back{margin:2px 0 18px}.history-top{display:flex;align-items:center;gap:16px;margin:4px 0 18px}.history-back{border:1px solid #55465c;border-radius:12px;background:#251d30;color:#f1eaf3;padding:11px 15px;font-size:13px;font-weight:800}.history-name{font-size:19px;font-weight:900;color:#eee7f0}.copyright{text-align:center;color:#8f8495;font-size:11px;margin:18px 0 4px}
-#md5View .panel{border-color:#3c3147;background:#171321;box-shadow:none}#md5View .panel-head{display:none}#md5View thead{background:#20192a}#md5View th{color:#aa9bb4;border-color:#3b3045}#md5View td{border-color:#30273a}#md5View .session{color:#e4c8e8}#md5View .tai{background:#263c48;color:#9de0e8;border-color:#41616d}#md5View .xiu{background:#49334f;color:#e3b7ec;border-color:#74527c}
-
-
-/* NOVA - giao diện tối giản, ít màu */
-:root{color-scheme:dark;--bg:#101114;--panel:#191a1e;--line:#303238;--cyan:#d5d7dc;--blue:#aeb2ba;--violet:#b8bbc2;--green:#b9c2bd;--red:#d0b9b9;--gold:#c9c0ad;--muted:#92959d;--text:#f0f0f1}
-body{background:#101114;color:#f0f0f1}
-.select-title,.history-name{color:#f0f0f1}
-.select-sub{color:#999ca4}
-.showcase-card{background:#191a1e;border:1px solid #36383e;border-radius:18px;box-shadow:none}
-.showcase-card:hover{transform:translateY(-1px);border-color:#555860;box-shadow:none}
-.showcase-icon{background:#282a30;border:1px solid #454850;box-shadow:none;color:#e7e8eb;text-shadow:none;border-radius:17px}
-.hu-icon,.md5-icon{background:#282a30;color:#e7e8eb}
-.showcase-tags{gap:10px}
-.tag-game{background:#303238;color:#e1e2e5;border-radius:7px;padding:6px 10px;font-size:12px}
-.tag-hot{color:#b9bbc1;font-size:11px}
-.showcase-title{color:#f1f1f2}
-.showcase-ready{color:#b9bbc1;font-size:13px}
-.showcase-ready i{width:8px;height:8px;background:#9da39f}
-.showcase-ready.wait-ready i{background:#aaa39a}
-.showcase-button{background:#303238;border:1px solid #50535b;color:#f4f4f5;border-radius:10px;box-shadow:none;font-size:14px;font-weight:800;padding:13px 14px;letter-spacing:.3px}
-.showcase-button:hover{background:#3a3c43}
-.table-card .showcase-button{font-size:13px}
-.history-back{background:#202126;border:1px solid #3c3e44;color:#e8e8ea;border-radius:9px}
-#md5View .panel{background:#191a1e;border:1px solid #303238;border-radius:12px}
-#md5View thead{background:#202126}
-#md5View th{color:#aeb1b8;border-color:#34363c}
-#md5View td{color:#dedfe2;border-color:#2b2d32}
-#md5View .session{color:#ececef}
-#md5View .tai,#md5View .xiu{background:#303238;color:#ededee;border:1px solid #4a4d54}
-#md5View .verify-ok{color:#c1cbc5}
-#md5View .verify-no{color:#d1baba}
-#md5View .pending{color:#c8c3b8}
-.copyright{color:#777a82}
-.empty{color:#92959d}
+:root{color-scheme:dark;--bg:#101114;--surface:#191a1e;--surface2:#202126;--line:#303238;--text:#f0f0f1;--muted:#92959d;--soft:#c4c6cb;--good:#b9c8bf;--bad:#d0b9b9;--warm:#c9c0ad}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}
+.shell{width:min(1080px,100%);margin:auto;padding:22px 20px 34px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:30px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:42px;height:42px;display:grid;place-items:center;border:1px solid #484a50;border-radius:13px;background:#25262b;font-size:14px;font-weight:950;letter-spacing:-1px}
+.brand-name{font-size:17px;font-weight:950;letter-spacing:2px}
+.brand-sub{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:3px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.connection{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 11px;color:var(--soft);font-size:10px;font-weight:800}
+.dot{width:7px;height:7px;border-radius:50%;background:#9ca79f}
+.view{display:none}.view.active{display:block}
+.select-heading{margin:4px 0 22px}
+.eyebrow{font-size:10px;color:var(--muted);font-weight:900;letter-spacing:2px;margin-bottom:9px}
+.select-title{font-size:clamp(25px,4vw,34px);font-weight:900;letter-spacing:-.8px}
+.select-sub{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;max-width:850px}
+.game-cards{grid-template-columns:minmax(0,520px)}
+.showcase-card{padding:22px;border:1px solid #383a40;border-radius:17px;background:var(--surface);transition:border-color .18s,transform .18s}
+.showcase-card:hover{border-color:#5a5d65;transform:translateY(-2px)}
+.showcase-icon{width:66px;height:66px;display:grid;place-items:center;border:1px solid #454850;border-radius:16px;background:#292b30;color:#eee;font-size:19px;font-weight:950;letter-spacing:-.5px}
+.showcase-tags{display:flex;align-items:center;gap:9px;margin-top:18px}
+.tag-game{padding:5px 9px;border-radius:6px;background:#303238;color:#e1e2e5;font-size:11px;font-weight:850}
+.tag-hot{color:#b9bbc1;font-size:10px;font-weight:900;letter-spacing:1px}
+.showcase-title{font-size:22px;font-weight:900;margin-top:10px}
+.showcase-ready{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:12px;margin-top:17px}
+.showcase-ready i{width:8px;height:8px;border-radius:50%;background:#9ca79f}
+.showcase-button,.action{width:100%;margin-top:17px;padding:12px 14px;border:1px solid #50535b;border-radius:9px;background:#303238;color:#f2f2f3;font-size:12px;font-weight:900;letter-spacing:.3px}
+.showcase-button:hover,.action:hover{background:#3b3d43}
+.table-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:3px 0 18px}
+.hero-title{font-size:clamp(27px,4vw,36px);font-weight:950;letter-spacing:-1px}
+.hero-sub{font-size:11px;color:var(--muted);margin-top:7px}
+.navline{display:flex;align-items:center;gap:8px;margin-bottom:18px;color:var(--muted);font-size:10px}
+.navline b{color:var(--soft)}
+.back,.refresh{border:1px solid #3b3d43;border-radius:9px;background:#202126;color:#e7e7e9;padding:9px 12px;font-size:11px;font-weight:850}
+.refresh{white-space:nowrap}
+.forecast{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;margin-bottom:13px}
+.forecast-main,.forecast-side{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:17px}
+.forecast-label{font-size:9px;color:var(--muted);font-weight:900;letter-spacing:1.4px}
+.forecast-result{font-size:30px;font-weight:950;margin-top:9px;letter-spacing:-.7px}
+.forecast-result.tai,.result.tai{color:#e9e9eb}
+.forecast-result.xiu,.result.xiu{color:#c9cbd0}
+.forecast-meta{font-size:10px;color:var(--muted);margin-top:7px;line-height:1.6}
+.forecast-side{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.meta-line{display:flex;justify-content:space-between;gap:12px;font-size:10px}
+.meta-line span{color:var(--muted)}.meta-line b{color:var(--soft);text-align:right}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:13px}
+.stat{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 14px}
+.stat-label{font-size:9px;color:var(--muted);font-weight:850;letter-spacing:1px}
+.stat-value{font-size:21px;font-weight:950;margin-top:7px}
+.mode-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:11px;background:#18191d;padding:11px 13px;margin-bottom:13px}
+.mode-copy strong{font-size:10px;letter-spacing:.5px}.mode-copy p{font-size:10px;color:var(--muted);margin-top:4px}
+.mode-state{border:1px solid #484a50;border-radius:99px;padding:6px 9px;color:#c6c8cd;font-size:9px;font-weight:900;white-space:nowrap}
+.mode-state.on{background:#302d27;border-color:#61594a;color:#e0d4bc}
+.panel{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;border-bottom:1px solid var(--line)}
+.panel-title{font-size:11px;font-weight:950;letter-spacing:.8px}
+.panel-sub{font-size:10px;color:var(--muted);margin-top:5px}
+.updated{font-size:9px;color:var(--muted);text-align:right}
+.table-wrap{overflow-x:hidden}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+thead{background:#202126}
+th{padding:10px 9px;border-bottom:1px solid var(--line);color:#aeb1b8;font-size:9px;font-weight:900;letter-spacing:.4px}
+td{padding:10px 9px;border-bottom:1px solid #2b2d32;color:#dedfe2;font-size:10px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+th:nth-child(1){width:19%}th:nth-child(2){width:21%}th:nth-child(3){width:20%}th:nth-child(4){width:20%}th:nth-child(5){width:20%}
+tbody tr:last-child td{border-bottom:0}
+tr.next-row{background:#24252a;box-shadow:inset 3px 0 #bfc2c8}
+.session{font-weight:900;color:#f0f0f1;font-variant-numeric:tabular-nums}
+.time{color:var(--muted);font-size:9px}
+.result{display:inline-block;border:1px solid #50535a;border-radius:6px;background:#303238;padding:5px 7px;color:#ededee;font-size:9px;font-weight:900}
+.pending{color:var(--warm);font-size:9px}
+.verify-ok{color:var(--good)}.verify-no{color:var(--bad)}.muted{color:var(--muted)}
+.empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:11px;white-space:normal}
+.footer{display:flex;justify-content:space-between;gap:10px;margin-top:12px;color:#777a82;font-size:9px}
+.copyright{text-align:center;color:#777a82;font-size:10px;margin:17px 0 2px}
+.analysis{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:13px 14px}
+.analysis-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.analysis-title{font-size:10px;font-weight:900;letter-spacing:.7px}
+.analysis-score{font-size:10px;color:var(--muted)}
+.signal-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.signal{border:1px solid #41434a;border-radius:7px;background:#24252a;padding:6px 8px;color:#c9cbd0;font-size:9px}
+.error-note{display:none;margin-bottom:12px;padding:10px 12px;border:1px solid #544747;border-radius:9px;background:#252020;color:#d8c4c4;font-size:10px;line-height:1.5}
 @media(max-width:650px){
- .showcase-card{padding:18px;border-radius:16px}
- .showcase-icon{width:66px;height:66px;font-size:21px}
- .showcase-title{font-size:21px}
- .showcase-ready{margin-top:18px;font-size:12px}
- .showcase-button{margin-top:14px;padding:12px;font-size:13px}
- .table-card{padding:17px}
+ .shell{padding:calc(15px + env(safe-area-inset-top)) 10px calc(25px + env(safe-area-inset-bottom))}
+ .topbar{margin-bottom:24px}.brand-name{font-size:15px}.brand-sub{font-size:8px}
+ .connection{font-size:9px;padding:7px 9px}
+ .cards,.table-cards{grid-template-columns:1fr;gap:11px}
+ .showcase-card{padding:17px}.showcase-icon{width:58px;height:58px}
+ .showcase-title{font-size:20px}.showcase-ready{margin-top:14px}
+ .table-hero{align-items:flex-start}
+ .forecast{grid-template-columns:1fr 1fr;gap:8px}
+ .forecast-main,.forecast-side{padding:12px}
+ .forecast-result{font-size:25px}.forecast-meta{font-size:9px}
+ .stats{gap:7px}.stat{padding:10px}.stat-value{font-size:19px}
+ .stat-label{font-size:8px}
+ .panel-head{padding:12px}
+ th{font-size:8px;padding:9px 4px;letter-spacing:0}
+ td{font-size:9px;padding:10px 4px}
+ th:nth-child(2),td:nth-child(2){display:none}
+ th:nth-child(1){width:28%}th:nth-child(3){width:24%}th:nth-child(4){width:24%}th:nth-child(5){width:24%}
+ .result{font-size:8px;padding:5px 5px}
+ .updated{font-size:8px}
+ .footer{flex-direction:column}
 }
-
+@media(max-width:370px){.forecast{grid-template-columns:1fr}.forecast-side{display:grid;grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <main class="shell">
-
+<header class="topbar">
+ <div class="brand"><div class="logo">N</div><div><div class="brand-name">NOVA VN PRO</div><div class="brand-sub">LC79 · TÀI XỈU</div></div></div>
+ <div class="top-actions"><div class="connection"><i class="dot"></i><span id="connectionText">HỆ THỐNG</span></div></div>
+</header>
 
 <section class="view active" id="gameView">
- <div class="select-heading"><div class="select-title">Chọn trò chơi</div><div class="select-sub">Chọn công cụ muốn truy cập</div></div>
+ <div class="select-heading"><div class="eyebrow">NOVA VN · TRANG CHỦ</div><div class="select-title">Chọn trò chơi</div><div class="select-sub">Chọn công cụ muốn truy cập</div></div>
  <div class="cards game-cards">
   <article class="showcase-card">
    <div class="showcase-icon">LC79</div>
-   <div class="showcase-tags"><span class="tag-game">Tài Xỉu</span><span class="tag-hot">HOT</span></div>
+   <div class="showcase-tags"><span class="tag-game">Tài Xỉu</span><span class="tag-hot">SẴN SÀNG</span></div>
    <div class="showcase-title">LC79 Tài Xỉu</div>
-   <div class="showcase-ready"><i></i>Sẵn sàng truy cập</div>
-   <button class="showcase-button" id="enterLC">TRUY CẬP NGAY <span>↗</span></button>
+   <div class="showcase-ready"><i></i>Chọn bàn để tiếp tục</div>
+   <button class="showcase-button" id="enterLC">TRUY CẬP NGAY　↗</button>
   </article>
  </div>
+ <div class="copyright">Bản quyền © NOVA VN</div>
 </section>
 
 <section class="view" id="tableView">
- <button class="history-back page-back" id="tableBack">← Quay lại</button>
- <div class="breadcrumb">NOVA VN <span>/</span> <b>LC79</b> <span>/ CHỌN BÀN</span></div>
- <div class="select-heading"><div class="select-title">LC79 · Chọn bàn</div><div class="select-sub">Chọn bàn muốn mở</div></div>
+ <button class="back" id="tableBack">← Quay lại</button>
+ <div class="navline" style="margin-top:17px">NOVA VN <span>/</span> <b>LC79</b> <span>/ CHỌN BÀN</span></div>
+ <div class="select-heading"><div class="select-title">LC79 · Chọn bàn</div><div class="select-sub">Chọn nguồn dữ liệu muốn mở</div></div>
  <div class="cards table-cards">
-  <article class="showcase-card table-card">
-   <div class="showcase-icon hu-icon">HŨ</div>
+  <article class="showcase-card">
+   <div class="showcase-icon">HŨ</div>
    <div class="showcase-tags"><span class="tag-game">Tài Xỉu</span><span class="tag-hot">BÀN 01</span></div>
    <div class="showcase-title">LC79 Bàn Hũ</div>
-   <div class="showcase-ready wait-ready"><i></i>Đang chờ API</div>
-   <button class="showcase-button" id="enterHu">TRUY CẬP NGAY <span>↗</span></button>
+   <div class="showcase-ready"><i></i>API đã cấu hình</div>
+   <button class="showcase-button" id="enterHu">TRUY CẬP NGAY　↗</button>
   </article>
-  <article class="showcase-card table-card">
-   <div class="showcase-icon md5-icon">MD5</div>
+  <article class="showcase-card">
+   <div class="showcase-icon">MD5</div>
    <div class="showcase-tags"><span class="tag-game">Tài Xỉu</span><span class="tag-hot">BÀN 02</span></div>
    <div class="showcase-title">LC79 Bàn MD5</div>
-   <div class="showcase-ready"><i></i>Sẵn sàng truy cập</div>
-   <button class="showcase-button" id="enterMD5">TRUY CẬP NGAY <span>↗</span></button>
+   <div class="showcase-ready"><i></i>API đã cấu hình</div>
+   <button class="showcase-button" id="enterMD5">TRUY CẬP NGAY　↗</button>
   </article>
  </div>
+ <div class="copyright">Bản quyền © NOVA VN</div>
 </section>
 
 <section class="view" id="huView">
- <button class="history-back page-back" id="huBack">← Quay lại</button>
- <div class="breadcrumb">NOVA VN <span>/</span> LC79 <span>/</span> <b>BÀN HŨ</b></div>
- <div class="eyebrow">LC79 · TABLE 01</div><h1 class="headline">Bàn <span>Hũ</span></h1>
- <div class="placeholder" style="margin-top:22px"><h2>Đang chờ tích hợp API</h2><p>Bàn Hũ đã được tạo sẵn trong giao diện chọn bàn. Hiện chưa có API Hũ nên hệ thống chưa tải dữ liệu, không tạo dự đoán hoặc kết quả giả. Khi có API, có thể kết nối vào khu vực này.</p></div>
+ <div class="table-hero"><div><div class="navline">NOVA VN <span>/</span> LC79 <span>/</span> <b>HŨ</b></div><h1 class="hero-title">LC79 · Bàn Hũ</h1><p class="hero-sub">Dữ liệu trực tiếp từ API Hũ</p></div><button class="back" id="huBack">← Quay lại</button></div>
+ <div class="error-note" id="huError"></div>
+ <div class="forecast" id="huForecast">
+  <div class="forecast-main"><div class="forecast-label">DỰ ĐOÁN PHIÊN KẾ TIẾP</div><div class="forecast-result" id="huPrediction">Đang tải</div><div class="forecast-meta" id="huForecastMeta">Đang đồng bộ dữ liệu…</div></div>
+  <div class="forecast-side"><div class="meta-line"><span>Phiên kế tiếp</span><b id="huNext">—</b></div><div class="meta-line"><span>Mức tín hiệu</span><b id="huConfidence">—</b></div><div class="meta-line"><span>Điểm đồng thuận</span><b id="huScore">—</b></div></div>
+ </div>
+ <div class="stats"><div class="stat"><div class="stat-label">TỔNG PHIÊN API</div><div class="stat-value" id="huTotal">—</div></div><div class="stat"><div class="stat-label">WIN ĐÃ XÁC MINH</div><div class="stat-value" id="huWins">—</div></div><div class="stat"><div class="stat-label">LOSS ĐÃ XÁC MINH</div><div class="stat-value" id="huLosses">—</div></div></div>
+ <div class="mode-banner"><div class="mode-copy"><strong>CHẾ ĐỘ ĐẢO TỰ ĐỘNG</strong><p id="huModeText">Sau 2 lần thua liên tiếp sẽ bật đảo.</p></div><span class="mode-state" id="huMode">ĐANG TẮT</span></div>
+ <section class="panel"><div class="panel-head"><div><div class="panel-title">LỊCH SỬ DỰ ĐOÁN · HŨ</div><div class="panel-sub">Chỉ hiển thị những phiên có dự đoán</div></div><div class="updated" id="huUpdated">Đang tải…</div></div><div class="table-wrap"><table><thead><tr><th>Phiên</th><th>Thời gian</th><th>Dự đoán</th><th>Kết quả</th><th>Xác minh</th></tr></thead><tbody id="huRows"><tr><td colspan="5" class="empty">Đang tải dữ liệu Hũ…</td></tr></tbody></table></div></section>
+ <section class="analysis"><div class="analysis-head"><div class="analysis-title">PHÂN TÍCH TÍN HIỆU</div><div class="analysis-score" id="huAgreement">—</div></div><div class="signal-list" id="huSignals"><span class="signal">Đang phân tích…</span></div></section>
+ <div class="footer"><span>Hệ thống tự đồng bộ dữ liệu</span><span>Bản quyền © NOVA VN</span></div>
 </section>
 
 <section class="view" id="md5View">
- <div class="history-top"><button class="history-back" id="historyBack">← Quay lại</button><div class="history-name">Lịch sử LC79 MD5</div></div>
- <section class="panel"><div class="table-wrap"><table><thead><tr><th>Phiên</th><th>Thời gian</th><th>Dự đoán</th><th>Kết quả</th><th>Xác minh</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="empty">Đang tải lịch sử…</td></tr></tbody></table></div></section>
- <div class="copyright">Bản quyền © NOVA VN</div>
+ <div class="table-hero"><div><div class="navline">NOVA VN <span>/</span> LC79 <span>/</span> <b>MD5</b></div><h1 class="hero-title">LC79 · Bàn MD5</h1><p class="hero-sub">Dữ liệu trực tiếp từ API MD5</p></div><button class="back" id="historyBack">← Quay lại</button></div>
+ <div class="error-note" id="md5Error"></div>
+ <div class="forecast">
+  <div class="forecast-main"><div class="forecast-label">DỰ ĐOÁN PHIÊN KẾ TIẾP</div><div class="forecast-result" id="md5Prediction">Đang tải</div><div class="forecast-meta" id="md5ForecastMeta">Đang đồng bộ dữ liệu…</div></div>
+  <div class="forecast-side"><div class="meta-line"><span>Phiên kế tiếp</span><b id="md5Next">—</b></div><div class="meta-line"><span>Mức tín hiệu</span><b id="md5Confidence">—</b></div><div class="meta-line"><span>Điểm đồng thuận</span><b id="md5Score">—</b></div></div>
+ </div>
+ <div class="stats"><div class="stat"><div class="stat-label">TỔNG PHIÊN API</div><div class="stat-value" id="md5Total">—</div></div><div class="stat"><div class="stat-label">WIN ĐÃ XÁC MINH</div><div class="stat-value" id="md5Wins">—</div></div><div class="stat"><div class="stat-label">LOSS ĐÃ XÁC MINH</div><div class="stat-value" id="md5Losses">—</div></div></div>
+ <div class="mode-banner"><div class="mode-copy"><strong>CHẾ ĐỘ ĐẢO TỰ ĐỘNG</strong><p id="md5ModeText">Sau 2 lần thua liên tiếp sẽ bật đảo.</p></div><span class="mode-state" id="md5Mode">ĐANG TẮT</span></div>
+ <section class="panel"><div class="panel-head"><div><div class="panel-title">LỊCH SỬ DỰ ĐOÁN · MD5</div><div class="panel-sub">Chỉ hiển thị những phiên có dự đoán</div></div><div class="updated" id="md5Updated">Đang tải…</div></div><div class="table-wrap"><table><thead><tr><th>Phiên</th><th>Thời gian</th><th>Dự đoán</th><th>Kết quả</th><th>Xác minh</th></tr></thead><tbody id="md5Rows"><tr><td colspan="5" class="empty">Đang tải lịch sử…</td></tr></tbody></table></div></section>
+ <section class="analysis"><div class="analysis-head"><div class="analysis-title">PHÂN TÍCH TÍN HIỆU</div><div class="analysis-score" id="md5Agreement">—</div></div><div class="signal-list" id="md5Signals"><span class="signal">Đang phân tích…</span></div></section>
+ <div class="footer"><span>Hệ thống tự đồng bộ dữ liệu</span><span>Bản quyền © NOVA VN</span></div>
 </section>
 </main>
+
 <script>
-const $=id=>document.getElementById(id);
-let currentView='gameView', busy=false;
+const $ = id => document.getElementById(id);
+let currentView = 'gameView';
+const busy = { hu:false, md5:false };
+const refreshTimers = {};
+
 function showView(id){
- document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+ document.querySelectorAll('.view').forEach(view=>view.classList.toggle('active',view.id===id));
  currentView=id;
- if(id==='md5View'){loadData();}
+ if(id==='huView') loadData('hu');
+ if(id==='md5View') loadData('md5');
 }
 $('enterLC').onclick=()=>showView('tableView');
 $('tableBack').onclick=()=>showView('gameView');
-$('huBack').onclick=()=>showView('tableView');
-$('enterMD5').onclick=()=>showView('md5View');
 $('enterHu').onclick=()=>showView('huView');
+$('enterMD5').onclick=()=>showView('md5View');
+$('huBack').onclick=()=>showView('tableView');
 $('historyBack').onclick=()=>showView('tableView');
 
-function sideClass(value){return value==='Tài'?'tai':value==='Xỉu'?'xiu':'';}
-function renderRows(rows){
- const tbody=$('rows');
- if(!Array.isArray(rows)||!rows.length){tbody.innerHTML='<tr><td colspan="5" class="empty">Chưa nhận được dữ liệu từ API LC79 MD5.</td></tr>';return;}
+function makeCell(html){
+ const td=document.createElement('td');
+ td.innerHTML=html;
+ return td;
+}
+function renderRows(rows,targetId){
+ const tbody=$(targetId);
+ if(!Array.isArray(rows)||!rows.length){
+  tbody.innerHTML='<tr><td colspan="5" class="empty">Chưa có phiên nào được lưu dự đoán.</td></tr>';
+  return;
+ }
  tbody.replaceChildren(...rows.map(row=>{
-  const tr=document.createElement('tr');if(row.isNext)tr.className='next-row';
-  const pred=row.prediction?`<span class="result ${sideClass(row.prediction)}">${row.prediction}${row.isReverse?' ↶':''}</span>`:'<span class="muted">—</span>';
-  const cells=[`<span class="session">#${row.phien??'—'}</span>`,`<span class="time">${row.time||'—'}</span>`,pred,row.isNext?'<span class="pending">ĐANG CHỜ</span>':row.result?`<span class="result ${sideClass(row.result)}">${row.result}</span>`:'<span class="muted">—</span>',row.isNext?'<span class="pending">◷ Chờ</span>':row.verify==='Đúng'?'<b class="verify-ok">✓ Đúng</b>':row.verify==='Sai'?'<b class="verify-no">✕ Sai</b>':'<span class="muted">—</span>'];
-  cells.forEach(html=>{const td=document.createElement('td');td.innerHTML=html;tr.appendChild(td);});return tr;
+  const tr=document.createElement('tr');
+  if(row.isNext) tr.className='next-row';
+  const prediction=row.prediction
+   ? `<span class="result">${row.prediction}${row.isReverse?' ↶':''}</span>`
+   : '<span class="muted">—</span>';
+  const result=row.isNext
+   ? '<span class="pending">ĐANG CHỜ</span>'
+   : row.result ? `<span class="result">${row.result}</span>` : '<span class="muted">—</span>';
+  const verify=row.isNext
+   ? '<span class="pending">Chờ kết quả</span>'
+   : row.verify==='Đúng' ? '<b class="verify-ok">✓ Đúng</b>'
+   : row.verify==='Sai' ? '<b class="verify-no">✕ Sai</b>'
+   : '<span class="muted">—</span>';
+  [
+   `<span class="session">#${row.phien??'—'}</span>`,
+   `<span class="time">${row.time||'—'}</span>`,
+   prediction,result,verify
+  ].forEach(html=>tr.appendChild(makeCell(html)));
+  return tr;
  }));
 }
-async function loadData(){
- if(busy||currentView!=='md5View')return;busy=true;
- try{
-  const res=await fetch('/api/data',{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);
-  const data=await res.json();renderRows(data.rows||[]);
- }catch(e){
-  $('rows').innerHTML='<tr><td colspan="5" class="empty">Chưa kết nối được dữ liệu LC79 MD5.</td></tr>';
- }finally{busy=false;}
+
+function renderAnalysis(prefix,analysis){
+ const signals=$(prefix+'Signals');
+ const items=analysis?.signals||[];
+ signals.replaceChildren();
+ if(!items.length){
+  const span=document.createElement('span');span.className='signal';span.textContent='Chưa có tín hiệu phân tích';signals.appendChild(span);
+ }else{
+  items.slice(0,8).forEach(item=>{
+   const span=document.createElement('span');span.className='signal';
+   span.textContent=`${item.name}: ${item.side}`;
+   signals.appendChild(span);
+  });
+ }
+ $(prefix+'Agreement').textContent=analysis?.agreement!=null
+  ? `Đồng thuận nội bộ: ${(analysis.agreement*100).toFixed(1)}%`
+  : '—';
 }
+
+function renderDashboard(table,data){
+ const prefix=table==='hu'?'hu':'md5';
+ const rows=data.rows||[];
+ const next=rows.find(row=>row.isNext);
+ const analysis=data.analysis||null;
+
+ $(prefix+'Prediction').textContent=next?.prediction||'—';
+ $(prefix+'Prediction').className='forecast-result '+(next?.prediction==='Tài'?'tai':next?.prediction==='Xỉu'?'xiu':'');
+ $(prefix+'ForecastMeta').textContent=next
+  ? `Dự đoán ${next.isReverse?'đã áp dụng chế độ đảo':'theo tín hiệu gốc'}${analysis?.confidence?` · Tín hiệu ${analysis.confidence}`:''}`
+  : 'Chưa có dự đoán phiên kế tiếp';
+ $(prefix+'Next').textContent=next?.phien??'—';
+ $(prefix+'Confidence').textContent=analysis?.confidence||'—';
+ $(prefix+'Score').textContent=analysis?.score??'—';
+ $(prefix+'Total').textContent=data.stats?.total??'—';
+ $(prefix+'Wins').textContent=data.stats?.wins??'—';
+ $(prefix+'Losses').textContent=data.stats?.losses??'—';
+
+ const reverse=!!data.reverseMode?.active;
+ $(prefix+'Mode').textContent=reverse?'ĐANG BẬT':'ĐANG TẮT';
+ $(prefix+'Mode').classList.toggle('on',reverse);
+ $(prefix+'ModeText').textContent=reverse
+  ? 'Đang đảo dự đoán. Tự tắt sau 2 lần thua liên tiếp.'
+  : 'Tự bật đảo sau 2 lần thua liên tiếp ở chế độ thường.';
+
+ $(prefix+'Updated').textContent=data.updatedAt
+  ? 'Cập nhật '+new Date(data.updatedAt).toLocaleTimeString('vi-VN')
+  : 'Đã đồng bộ';
+ renderRows(rows,prefix+'Rows');
+ renderAnalysis(prefix,analysis);
+ $(prefix+'Error').style.display='none';
+ $('connectionText').textContent='ĐANG HOẠT ĐỘNG';
+}
+
+async function loadData(table){
+ const viewId=table==='hu'?'huView':'md5View';
+ if(busy[table]||currentView!==viewId)return;
+ busy[table]=true;
+ try{
+  const endpoint=table==='hu'?'/api/hu/data':'/api/md5/data';
+  const response=await fetch(endpoint,{cache:'no-store'});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.detail||data.error||`HTTP ${response.status}`);
+  renderDashboard(table,data);
+ }catch(error){
+  const prefix=table==='hu'?'hu':'md5';
+  const box=$(prefix+'Error');
+  box.textContent=`Không thể tải dữ liệu ${table.toUpperCase()}: ${error.message}`;
+  box.style.display='block';
+  $('connectionText').textContent='MẤT KẾT NỐI';
+ }finally{
+  busy[table]=false;
+ }
+}
+
+setInterval(()=>{
+ if(currentView==='huView')loadData('hu');
+ if(currentView==='md5View')loadData('md5');
+},8000);
 </script>
-</body></html>
+</body>
+</html>
