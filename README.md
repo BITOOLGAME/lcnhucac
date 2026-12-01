@@ -1,22 +1,32 @@
-# NOVA VN PRO · LC79
+# NOVA LC79 Mathematical Engine — bản tất cả file cùng thư mục
 
-- Màn hình chọn LC79 theo mẫu thẻ người dùng cung cấp.
-- LC79 có hai bàn: Hũ (chờ API) và MD5 (đang kết nối API).
-- Backend tự đồng bộ và xử lý dự đoán mỗi 8 giây, kể cả khi không mở giao diện.
-- Lịch sử chỉ hiện phiên đã có dự đoán.
-- Trang lịch sử tối giản: nút quay lại, bảng lịch sử và dòng bản quyền tiếng Việt.
-- Chế độ đảo: bật sau 2 lần thua liên tiếp ở chế độ thường; tắt sau 2 lần thua liên tiếp trong chế độ đảo.
-
-## Chạy
-Node.js 18+:
+## Cài đặt
+Yêu cầu Node.js 18+.
 ```bash
 npm install
 npm start
 ```
-Mở `http://localhost:3000`.
+Mở http://localhost:3000
 
-Render:
-- Build: `npm install`
-- Start: `npm start`
+## Cấu trúc
+Tất cả file chạy nằm cùng một thư mục:
+- server.js
+- index.html
+- package.json
+- predictions.json (tự tạo khi server chạy)
+- README.md
 
-API MD5: `https://wtxmd52.tele68.com/v1/txmd5/sessions`
+## API nguồn
+Mặc định: https://wtxmd52.tele68.com/v1/txmd5/sessions
+Có thể đổi bằng biến môi trường `LC79_MD5_API`.
+
+## Endpoint
+- GET /api/health
+- GET /api/history
+- GET /api/analyze
+- GET /api/backtest?limit=100
+- GET /api/predictions
+- POST /api/predictions
+- POST /api/predictions/evaluate với JSON `{"id":123,"actual":"T"}`
+
+Quy tắc: Tài 11–17, Xỉu 4–10, bộ ba bị loại. Backtest dùng tối đa 100 phiên gần nhất, yêu cầu tối thiểu 20 phiên lịch sử trước mỗi dự báo. Ensemble chia đều 1/8, chưa được tối ưu hoặc chứng minh lợi thế.

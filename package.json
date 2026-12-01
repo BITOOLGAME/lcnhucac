@@ -1,8 +1,7 @@
 {
-  "name": "nova-vn-pro-lc79",
-  "version": "2.0.0",
+  "name": "nova-lc79-mathematical-engine",
+  "version": "1.0.0",
   "private": true,
-  "description": "NOVA VN PRO - LC79 only neon dashboard",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

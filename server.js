@@ -1,589 +1,70 @@
-
-'use strict';
-
-const express = require('express');
-const path = require('path');
-const fs = require('fs');
-
-const app = express();
-const PORT = process.env.PORT || 3000;
-const MAX_SESSIONS = 50;
-const CACHE_MS = 7000;
-const REFRESH_MS = 8000;
-const DATA_FILE = path.join(__dirname, 'preds-lc79.json');
-
-const TABLES = {
-  hu: {
-    label: 'LC79 Hũ',
-    api: 'https://wtx.tele68.com/v1/tx/sessions'
-  },
-  md5: {
-    label: 'LC79 MD5',
-    api: 'https://wtxmd52.tele68.com/v1/txmd5/sessions'
-  }
-};
-
-app.use(express.json({ limit: '30kb' }));
-app.use(express.static(__dirname, { maxAge: '1h' }));
-
-function analyzeLC79(phien, hist = []) {
-  const valid = hist
-    .map(item => item.result ?? item.ketqua ?? item.ket_qua)
-    .filter(value => value === 'Tài' || value === 'Xỉu');
-
-  const opposite = value => value === 'Tài' ? 'Xỉu' : 'Tài';
-  const score = { 'Tài': 0, 'Xỉu': 0 };
-  const signals = [];
-
-  const add = (side, points, name) => {
-    if (!Number.isFinite(points) || points <= 0) return;
-    score[side] += points;
-    signals.push({
-      name,
-      side,
-      points: Number(points.toFixed(3))
-    });
-  };
-
-  if (!valid.length) {
-    const prediction = Number(phien) % 2 === 0 ? 'Tài' : 'Xỉu';
-    return {
-      prediction,
-      score: 0,
-      confidence: 'Thấp',
-      agreement: 0,
-      signals: [{ name: 'Chưa có lịch sử hợp lệ', side: prediction, points: 0 }]
-    };
-  }
-
-  for (const window of [
-    { size: 6, weight: 0.30 },
-    { size: 12, weight: 0.25 },
-    { size: 30, weight: 0.15 }
-  ]) {
-    const sample = valid.slice(0, window.size);
-    let tai = 0, xiu = 0, total = 0;
-
-    sample.forEach((result, index) => {
-      const w = sample.length - index;
-      total += w;
-      if (result === 'Tài') tai += w;
-      else xiu += w;
-    });
-
-    if (!total) continue;
-    const diff = (tai - xiu) / total;
-
-    if (Math.abs(diff) > 0.03) {
-      add(
-        diff > 0 ? 'Tài' : 'Xỉu',
-        Math.abs(diff) * window.weight * 10,
-        `Tần suất ${window.size} phiên`
-      );
-    }
-  }
-
-  const last = valid[0];
-  let streak = 1;
-
-  while (streak < valid.length && valid[streak] === last) {
-    streak++;
-  }
-
-  if (streak >= 2) {
-    add(last, Math.min(streak, 5) * 0.22, `Chuỗi hiện tại ${streak} phiên`);
-  }
-
-  let continuation = 0;
-  let reversal = 0;
-
-  for (let i = 1; i < valid.length; i++) {
-    if (valid[i] !== last) continue;
-
-    const w = 1 / Math.sqrt(i);
-    if (valid[i - 1] === last) continuation += w;
-    else reversal += w;
-  }
-
-  const transitionTotal = continuation + reversal;
-
-  if (transitionTotal > 0) {
-    const rate = (continuation + 1) / (transitionTotal + 2);
-    const side = rate >= 0.5 ? last : opposite(last);
-    const strength = Math.abs(rate - 0.5) * 2;
-
-    if (strength > 0.05) {
-      add(side, strength * 0.9, 'Xu hướng chuyển tiếp');
-    }
-  }
-
-  for (let length = 3; length <= 6; length++) {
-    if (valid.length <= length + 1) continue;
-
-    const pattern = valid.slice(0, length).join('|');
-    let same = 0;
-    let switched = 0;
-    let matches = 0;
-
-    for (let start = 1; start + length < valid.length; start++) {
-      if (valid.slice(start, start + length).join('|') !== pattern) continue;
-
-      const following = valid[start - 1];
-      if (!following) continue;
-
-      matches++;
-      const w = 1 / Math.sqrt(start);
-
-      if (following === last) same += w;
-      else switched += w;
-    }
-
-    const total = same + switched;
-
-    if (matches >= 2 && total > 0) {
-      const rate = (same + 1) / (total + 2);
-      const side = rate >= 0.5 ? last : opposite(last);
-
-      add(
-        side,
-        Math.abs(rate - 0.5) * 2 * 0.65,
-        `Mẫu ${length} phiên (${matches} lần khớp)`
-      );
-    }
-  }
-
-  const diff = score['Tài'] - score['Xỉu'];
-  const prediction = diff >= 0 ? 'Tài' : 'Xỉu';
-  const total = score['Tài'] + score['Xỉu'];
-  const agreement = total > 0 ? Math.abs(diff) / total : 0;
-
-  const confidence = agreement >= 0.45
-    ? 'Cao'
-    : agreement >= 0.20
-      ? 'Trung bình'
-      : 'Thấp';
-
-  return {
-    prediction,
-    score: Number(Math.abs(diff).toFixed(3)),
-    confidence,
-    agreement: Number(agreement.toFixed(3)),
-    signals
-  };
+// NOVA LC79 Mathematical Engine | Node.js 18+ | npm
+// Run: npm install && npm start
+"use strict";
+const express=require("express"),https=require("https"),fs=require("fs"),path=require("path");
+const app=express(),PORT=Number(process.env.PORT||3000);
+const API=process.env.LC79_MD5_API||"https://wtxmd52.tele68.com/v1/txmd5/sessions";
+const FILE=path.join(__dirname,"predictions.json");
+app.use(express.json({limit:"1mb"}));app.use(express.static(__dirname));
+fs.mkdirSync(path.dirname(FILE),{recursive:true});if(!fs.existsSync(FILE))fs.writeFileSync(FILE,"[]");
+let cache={at:0,rows:[],error:null};
+const read=()=>{try{return JSON.parse(fs.readFileSync(FILE,"utf8"))}catch{return[]}};
+const write=x=>fs.writeFileSync(FILE,JSON.stringify(x.slice(-5000),null,2));
+function fetchJSON(url){return new Promise((resolve,reject)=>{const q=https.get(url,{headers:{accept:"application/json","user-agent":"NOVA-LC79/1.0"},timeout:12000},r=>{let b="";r.setEncoding("utf8");r.on("data",x=>b+=x);r.on("end",()=>{if(r.statusCode<200||r.statusCode>=300)return reject(Error("API HTTP "+r.statusCode));try{resolve(JSON.parse(b))}catch{reject(Error("API không trả JSON hợp lệ"))}})});q.on("timeout",()=>q.destroy(Error("API timeout")));q.on("error",reject)})}
+function unwrap(x){if(Array.isArray(x))return x;if(!x||typeof x!=="object")return[];for(const k of ["data","sessions","items","result","rows"]){if(Array.isArray(x[k]))return x[k];if(x[k]&&typeof x[k]==="object")for(const n of ["data","sessions","items","rows"])if(Array.isArray(x[k][n]))return x[k][n]}return[]}
+function normalize(x,i){
+ const d0=x.dices??x.dice??x.xuc_xac??x.xucXac??x.dice_values,d=Array.isArray(d0)?d0.map(Number):[];
+ const sum=Number(x.point??x.total??x.tong??(d.length===3?d.reduce((a,b)=>a+b,0):NaN));
+ const id=String(x.id??x._id??x.session??x.phien??x.round??i);
+ if(d.length!==3||d.some(v=>!Number.isInteger(v)||v<1||v>6)||!Number.isInteger(sum)||sum!==d.reduce((a,b)=>a+b,0))return null;
+ const triple=d[0]===d[1]&&d[1]===d[2];if(triple)return{id,dice:d,total:sum,outcome:null,excluded:true};
+ if(sum<4||sum>17)return null;
+ const calc=sum>=11?"T":"X",raw=String(x.resultTruyenThong??x.result??x.ket_qua??"").toUpperCase();
+ const supplied=raw.includes("TAI")||raw==="T"?"T":raw.includes("XIU")||raw==="X"?"X":null;
+ return{id,dice:d,total:sum,outcome:calc,excluded:false,sourceResult:supplied,mismatch:supplied!==null&&supplied!==calc};
 }
-
-function normalizeSessions(raw) {
-  const source = Array.isArray(raw) ? raw
-    : Array.isArray(raw?.list) ? raw.list
-    : Array.isArray(raw?.data) ? raw.data
-    : Array.isArray(raw?.sessions) ? raw.sessions
-    : Array.isArray(raw?.result) ? raw.result
-    : [];
-
-  const map = new Map();
-
-  for (const item of source) {
-    const phien = Number(
-      item.id ?? item.phien ?? item.session ?? item.round ?? item.issue
-    );
-
-    const rawResult = String(
-      item.resultTruyenThong ??
-      item.ket_qua ??
-      item.ketqua ??
-      item.result ??
-      item.outcome ??
-      ''
-    ).trim().toLowerCase();
-
-    if (!Number.isFinite(phien) || phien <= 0) continue;
-
-    let result = null;
-
-    if (['tai', 'tài'].includes(rawResult)) result = 'Tài';
-    if (['xiu', 'xỉu'].includes(rawResult)) result = 'Xỉu';
-
-    if (!result) continue;
-
-    if (!map.has(phien)) {
-      map.set(phien, {
-        phien,
-        result,
-        time: item.updatedAt ?? item.createdAt ??
-          item.thoi_gian ?? item.time ?? item.timestamp ?? ''
-      });
-    }
-  }
-
-  return [...map.values()].sort((a, b) => b.phien - a.phien);
+function sortRows(a){return a.sort((x,y)=>{let n=Number(x.id),m=Number(y.id);return Number.isFinite(n)&&Number.isFinite(m)?n-m:String(x.id).localeCompare(String(y.id))})}
+async function history(force=false){if(!force&&Date.now()-cache.at<5000&&cache.rows.length)return cache;try{let raw=unwrap(await fetchJSON(API)),rows=sortRows(raw.map(normalize).filter(Boolean));if(!rows.length)throw Error("Không tìm thấy phiên hợp lệ; cần kiểm tra cấu trúc JSON API");cache={at:Date.now(),rows:rows.slice(-5000),error:null}}catch(e){cache={...cache,at:Date.now(),error:e.message};if(!cache.rows.length)throw e}return cache}
+const clamp=(x,l=.001,h=.999)=>Math.max(l,Math.min(h,x)),mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:.5;
+const beta=(s,f,a=1,b=1)=>(s+a)/(s+f+a+b),H=p=>{p=clamp(p);return-p*Math.log2(p)-(1-p)*Math.log2(1-p)};
+function runs(s){let a=[];for(const v of s){let z=a[a.length-1];if(z&&z.v===v)z.n++;else a.push({v,n:1})}return a}
+function trans(s){let c={TT:0,TX:0,XT:0,XX:0};for(let i=1;i<s.length;i++)c[s[i-1]+s[i]]++;return c}
+function pstats(s,p){let n=0,t=0,x=0;for(let i=0;i+p.length<s.length;i++)if(s.slice(i,i+p.length).join("")===p){n++;s[i+p.length]==="T"?t++:x++}return{total:n,nextT:t,nextX:x,pT:beta(t,x)}}
+function models(s){
+ const recent=s.slice(-100),t=recent.filter(v=>v==="T").length,x=recent.length-t,last=s[s.length-1],tr=trans(s),pat=s.slice(-Math.min(4,s.length)).join(""),ps=pstats(s,pat);
+ const alpha=2/(Math.min(20,recent.length)+1);let ema=.5;for(const v of recent)ema=alpha*(v==="T"?1:0)+(1-alpha)*ema;
+ const r20=s.slice(-20).map(v=>v==="T"?1:0),o20=s.slice(-40,-20).map(v=>v==="T"?1:0),freq=beta(t,x);
+ const ent=H(freq),trend=clamp(.5+(mean(r20)-mean(o20))*.25),vol=clamp(.5+(freq-.5)*(1-Math.abs(ent-1))*.5);
+ return {list:[
+ {id:"M1",name:"Tần suất",pT:freq,note:recent.length+" phiên gần nhất"},
+ {id:"M2",name:"Markov",pT:last?beta(tr[last+"T"],tr[last+"X"]):.5,note:"Điều kiện theo "+(last||"—")},
+ {id:"M3",name:"Nhận diện cầu",pT:ps.pT,note:"Mẫu "+(pat||"—")+" · "+ps.total+" lần"},
+ {id:"M4",name:"Xác suất điều kiện",pT:last?beta(tr[last+"T"],tr[last+"X"]):.5,note:"Theo kết quả liền trước"},
+ {id:"M5",name:"Bayesian",pT:beta(t,x,2,2),note:"Prior Beta(2,2)"},
+ {id:"M6",name:"EMA",pT:ema,note:"α="+alpha.toFixed(3)},
+ {id:"M7",name:"Biến động",pT:vol,note:"Entropy "+ent.toFixed(3)+" bit"},
+ {id:"M8",name:"Xu hướng",pT:trend,note:"So sánh hai cửa sổ 20 phiên"}
+ ],pat,ps,tr,ent,runs:runs(s),freq}
 }
-
-function formatTime(value) {
-  if (!value) return '—';
-
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return String(value);
-
-  return new Intl.DateTimeFormat('vi-VN', {
-    timeZone: 'Asia/Ho_Chi_Minh',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    day: '2-digit',
-    month: '2-digit'
-  }).format(date);
+function brier(a){return a.length?mean(a.map(p=>(p.pT-(p.y==="T"?1:0))**2)):null}
+function backtest(rows,limit=100){
+ const a=rows.filter(r=>!r.excluded&&r.outcome),test=a.slice(-limit),out=[];
+ for(let i=0;i<test.length;i++){let idx=a.indexOf(test[i]);if(idx<20)continue;let prior=a.slice(0,idx),m=models(prior.map(r=>r.outcome));out.push({session:test[i].id,pT:mean(m.list.map(v=>v.pT)),y:test[i].outcome})}
+ const bs=brier(out),base=out.length?mean(out.map(p=>(.5-(p.y==="T"?1:0))**2)):null;
+ return{requested:limit,evaluated:out.length,brier:bs,baselineBrier:base,accuracy:out.length?out.filter(p=>(p.pT>=.5?"T":"X")===p.y).length/out.length:null,beatsBaseline:bs!==null&&base!==null&&bs<base};
 }
-
-function emptyTableStore() {
-  return {
-    predictions: {},
-    reverse: {
-      active: false,
-      normalLosses: 0,
-      reverseLosses: 0
-    }
-  };
+function analyze(rows){
+ const valid=rows.filter(r=>!r.excluded&&r.outcome),s=valid.map(r=>r.outcome);if(!s.length)throw Error("Không có phiên hợp lệ sau khi loại bộ ba");
+ const m=models(s),pT=mean(m.list.map(x=>x.pT)),pX=1-pT,b=backtest(rows,100),run=m.runs[m.runs.length-1],n=s.length,t=s.filter(x=>x==="T").length,x=n-t;
+ const decision=b.evaluated>=20&&b.beatsBaseline&&Math.abs(pT-.5)>=.05?(pT>.5?"TAI":"XIU"):"NO_BET";
+ return{generatedAt:new Date().toISOString(),validSessions:n,excludedTriples:rows.filter(r=>r.excluded).length,latest:valid[valid.length-1],sequence:s.slice(-100).join(""),counts:{tai:t,xiu:x},frequency:{tai:t/n,xiu:x/n},pattern:m.pat,patternStats:m.ps,run:{value:run.v,length:run.n},transitions:m.tr,entropy:m.ent,zScore:(t/n-.5)/Math.sqrt(.25/n),chiSquare:((t-n/2)**2/(n/2))+((x-n/2)**2/(n/2)),models:m.list,ensemble:{tai:pT,xiu:pX,weights:"1/8 mỗi mô hình; chưa tối ưu"},backtest:b,decision,note:"Xác suất mô hình là thống kê mô tả, không phải xác suất thắng đã được chứng minh."}
 }
-
-let store = {
-  hu: emptyTableStore(),
-  md5: emptyTableStore()
-};
-
-try {
-  if (fs.existsSync(DATA_FILE)) {
-    const saved = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
-
-    for (const key of Object.keys(TABLES)) {
-      if (saved?.[key]?.predictions) {
-        store[key] = {
-          predictions: saved[key].predictions || {},
-          reverse: {
-            ...emptyTableStore().reverse,
-            ...(saved[key].reverse || {})
-          }
-        };
-      }
-    }
-
-    if (saved?.predictions && !saved?.md5) {
-      store.md5 = {
-        predictions: saved.predictions || {},
-        reverse: {
-          ...emptyTableStore().reverse,
-          ...(saved.reverse || {})
-        }
-      };
-    }
-  }
-} catch (error) {
-  console.error('Không đọc được preds-lc79.json:', error.message);
-}
-
-let saveTimer;
-
-function saveStore() {
-  clearTimeout(saveTimer);
-
-  saveTimer = setTimeout(() => {
-    const temp = `${DATA_FILE}.tmp`;
-
-    try {
-      fs.writeFileSync(temp, JSON.stringify(store, null, 2));
-      fs.renameSync(temp, DATA_FILE);
-    } catch (error) {
-      console.error('Không lưu được dữ liệu dự đoán:', error.message);
-    }
-  }, 250);
-}
-
-const caches = {
-  hu: { at: 0, data: null, inFlight: null },
-  md5: { at: 0, data: null, inFlight: null }
-};
-
-async function fetchTableSessions(table) {
-  const config = TABLES[table];
-  const cache = caches[table];
-
-  if (cache.data && Date.now() - cache.at < CACHE_MS) {
-    return cache.data;
-  }
-
-  if (cache.inFlight) return cache.inFlight;
-
-  cache.inFlight = (async () => {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 12000);
-
-    try {
-      const response = await fetch(config.api, {
-        method: 'GET',
-        signal: controller.signal,
-        headers: {
-          accept: 'application/json, text/plain, */*',
-          'user-agent': 'Mozilla/5.0 NOVA-VN-LC79/3.0'
-        }
-      });
-
-      if (!response.ok) {
-        throw new Error(`${config.label} API trả về HTTP ${response.status}`);
-      }
-
-      const raw = await response.json();
-      const sessions = normalizeSessions(raw);
-
-      if (!sessions.length) {
-        throw new Error(`${config.label} API không có phiên hợp lệ hoặc cấu trúc dữ liệu đã thay đổi`);
-      }
-
-      cache.at = Date.now();
-      cache.data = sessions;
-      return sessions;
-    } finally {
-      clearTimeout(timeout);
-      cache.inFlight = null;
-    }
-  })();
-
-  return cache.inFlight;
-}
-
-function settlePredictions(table, history) {
-  const state = store[table];
-  let changed = false;
-
-  for (const item of [...history].reverse()) {
-    const entry = state.predictions[item.phien];
-
-    if (!entry || typeof entry !== 'object' || entry.evaluated) continue;
-
-    const won = entry.prediction === item.result;
-
-    entry.evaluated = true;
-    entry.result = item.result;
-    entry.won = won;
-    entry.evaluatedAt = new Date().toISOString();
-
-    if (entry.isReverse) {
-      state.reverse.reverseLosses = won
-        ? 0
-        : (state.reverse.reverseLosses || 0) + 1;
-
-      if (state.reverse.reverseLosses >= 2) {
-        state.reverse.active = false;
-        state.reverse.normalLosses = 0;
-        state.reverse.reverseLosses = 0;
-        console.log(`[${table}] Tự tắt đảo sau 2 lần thua liên tiếp.`);
-      }
-    } else {
-      state.reverse.normalLosses = won
-        ? 0
-        : (state.reverse.normalLosses || 0) + 1;
-
-      if (state.reverse.normalLosses >= 2) {
-        state.reverse.active = true;
-        state.reverse.normalLosses = 0;
-        state.reverse.reverseLosses = 0;
-        console.log(`[${table}] Tự bật đảo sau 2 lần thua liên tiếp.`);
-      }
-    }
-
-    changed = true;
-  }
-
-  if (changed) saveStore();
-}
-
-async function getDashboard(table) {
-  if (!TABLES[table]) throw new Error('Bàn không hợp lệ');
-
-  const history = await fetchTableSessions(table);
-  const state = store[table];
-
-  settlePredictions(table, history);
-
-  const latest = history[0];
-  const nextSession = latest.phien + 1;
-
-  if (!state.predictions[nextSession]) {
-    const analysis = analyzeLC79(nextSession, history);
-    const isReverse = !!state.reverse.active;
-
-    const prediction = isReverse
-      ? (analysis.prediction === 'Tài' ? 'Xỉu' : 'Tài')
-      : analysis.prediction;
-
-    state.predictions[nextSession] = {
-      prediction,
-      basePrediction: analysis.prediction,
-      isReverse,
-      evaluated: false,
-      analysis: {
-        score: analysis.score,
-        confidence: analysis.confidence,
-        agreement: analysis.agreement,
-        signals: analysis.signals
-      },
-      createdAt: new Date().toISOString()
-    };
-
-    saveStore();
-  }
-
-  const nextEntry = state.predictions[nextSession];
-
-  const rows = [{
-    game: TABLES[table].label,
-    phien: nextSession,
-    time: 'Phiên kế tiếp',
-    prediction: nextEntry.prediction,
-    result: null,
-    verify: null,
-    isCorrect: null,
-    isNext: true,
-    isReverse: !!nextEntry.isReverse
-  }];
-
-  const predictedHistory = history.filter(item => {
-    const entry = state.predictions[item.phien];
-    return !!(entry && (typeof entry === 'string' || entry.prediction));
-  }).slice(0, MAX_SESSIONS);
-
-  for (const item of predictedHistory) {
-    const entry = state.predictions[item.phien];
-    const prediction = typeof entry === 'object'
-      ? entry.prediction
-      : entry;
-
-    const correct = prediction === item.result;
-
-    rows.push({
-      game: TABLES[table].label,
-      phien: item.phien,
-      time: formatTime(item.time),
-      prediction,
-      result: item.result,
-      verify: correct ? 'Đúng' : 'Sai',
-      isCorrect: correct,
-      isNext: false,
-      isReverse: !!(entry && entry.isReverse)
-    });
-  }
-
-  const verified = rows.filter(row =>
-    !row.isNext && row.isCorrect !== null
-  );
-
-  return {
-    game: TABLES[table].label,
-    table,
-    rows,
-    stats: {
-      total: history.length,
-      pending: 1,
-      wins: verified.filter(row => row.isCorrect).length,
-      losses: verified.filter(row => !row.isCorrect).length
-    },
-    reverseMode: {
-      active: !!state.reverse.active,
-      lossesInReverse: state.reverse.reverseLosses || 0,
-      lossesBeforeReverse: state.reverse.normalLosses || 0
-    },
-    latestSession: latest.phien,
-    analysis: nextEntry.analysis || null,
-    updatedAt: new Date().toISOString()
-  };
-}
-
-app.get('/api/data', async (_req, res) => {
-  try {
-    res.set('Cache-Control', 'no-store');
-    res.json(await getDashboard('md5'));
-  } catch (error) {
-    console.error('[MD5]', error.message);
-    res.status(502).json({
-      error: 'Không lấy được dữ liệu LC79 MD5',
-      detail: error.message
-    });
-  }
-});
-
-app.get('/api/hu/data', async (_req, res) => {
-  try {
-    res.set('Cache-Control', 'no-store');
-    res.json(await getDashboard('hu'));
-  } catch (error) {
-    console.error('[HŨ]', error.message);
-    res.status(502).json({
-      error: 'Không lấy được dữ liệu LC79 Hũ',
-      detail: error.message
-    });
-  }
-});
-
-app.get('/api/:table/data', async (req, res) => {
-  const table = req.params.table;
-
-  if (!TABLES[table]) {
-    return res.status(404).json({ error: 'Không tìm thấy bàn' });
-  }
-
-  try {
-    res.set('Cache-Control', 'no-store');
-    res.json(await getDashboard(table));
-  } catch (error) {
-    console.error(`[${table}]`, error.message);
-    res.status(502).json({
-      error: `Không lấy được dữ liệu ${TABLES[table].label}`,
-      detail: error.message
-    });
-  }
-});
-
-app.get('/api/health', (_req, res) => {
-  res.json({
-    ok: true,
-    game: 'LC79',
-    tables: {
-      hu: { endpoint: TABLES.hu.api, configured: true },
-      md5: { endpoint: TABLES.md5.api, configured: true }
-    },
-    updatedAt: new Date().toISOString()
-  });
-});
-
-app.get('/health', (_req, res) => {
-  res.json({ ok: true, game: 'LC79', tables: ['HU', 'MD5'] });
-});
-
-app.get('*', (_req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
-});
-
-let refreshBusy = { hu: false, md5: false };
-
-async function backgroundRefresh(table) {
-  if (refreshBusy[table]) return;
-
-  refreshBusy[table] = true;
-
-  try {
-    await getDashboard(table);
-  } catch (error) {
-    console.error(`Tự cập nhật ${TABLES[table].label} lỗi:`, error.message);
-  } finally {
-    refreshBusy[table] = false;
-  }
-}
-
-for (const table of Object.keys(TABLES)) {
-  backgroundRefresh(table);
-  setInterval(() => backgroundRefresh(table), REFRESH_MS);
-}
-
-app.listen(PORT, () => {
-  console.log(`NOVA VN PRO LC79 đang chạy tại cổng ${PORT}`);
-  console.log('HŨ:', TABLES.hu.api);
-  console.log('MD5:', TABLES.md5.api);
-});
+app.get("/api/health",(_,r)=>r.json({ok:true,service:"NOVA LC79",source:"MD5",api:API}));
+app.get("/api/history",async(q,r)=>{try{let h=await history(q.query.refresh==="1");r.json({ok:true,source:API,error:h.error,rows:h.rows,updatedAt:new Date(h.at).toISOString()})}catch(e){r.status(502).json({ok:false,error:e.message})}});
+app.get("/api/analyze",async(q,r)=>{try{let h=await history(q.query.refresh==="1");r.json({ok:true,source:API,...analyze(h.rows),apiError:h.error})}catch(e){r.status(502).json({ok:false,error:e.message})}});
+app.get("/api/backtest",async(q,r)=>{try{let h=await history(q.query.refresh==="1");r.json({ok:true,...backtest(h.rows,Math.max(1,Math.min(5000,Number(q.query.limit||100))))})}catch(e){r.status(502).json({ok:false,error:e.message})}});
+app.get("/api/predictions",(_,r)=>r.json({ok:true,items:read().slice(-100).reverse()}));
+app.post("/api/predictions",async(q,r)=>{try{let h=await history(),a=analyze(h.rows),v={id:Date.now(),session:String(a.latest.id),pT:a.ensemble.tai,pX:a.ensemble.xiu,decision:a.decision,createdAt:new Date().toISOString(),evaluated:false,actual:null};let z=read();z.push(v);write(z);r.json({ok:true,item:v})}catch(e){r.status(502).json({ok:false,error:e.message})}});
+app.post("/api/predictions/evaluate",(q,r)=>{let {id,actual}=q.body||{};if(!["T","X"].includes(actual))return r.status(400).json({ok:false,error:"actual phải là T hoặc X"});let z=read(),v=z.find(x=>String(x.id)===String(id));if(!v)return r.status(404).json({ok:false,error:"Không tìm thấy dự báo"});v.actual=actual;v.evaluated=true;v.win=v.decision==="NO_BET"?null:v.decision===actual;write(z);r.json({ok:true,item:v})});
+app.get("*",(_,r)=>r.sendFile(path.join(__dirname,"index.html")));
+app.listen(PORT,()=>console.log("NOVA LC79 tại http://localhost:"+PORT));
