@@ -11,7 +11,21 @@ let cache={at:0,rows:[],error:null};
 const read=()=>{try{return JSON.parse(fs.readFileSync(FILE,"utf8"))}catch{return[]}};
 const write=x=>fs.writeFileSync(FILE,JSON.stringify(x.slice(-5000),null,2));
 function fetchJSON(url){return new Promise((resolve,reject)=>{const q=https.get(url,{headers:{accept:"application/json","user-agent":"NOVA-LC79/1.0"},timeout:12000},r=>{let b="";r.setEncoding("utf8");r.on("data",x=>b+=x);r.on("end",()=>{if(r.statusCode<200||r.statusCode>=300)return reject(Error("API HTTP "+r.statusCode));try{resolve(JSON.parse(b))}catch{reject(Error("API không trả JSON hợp lệ"))}})});q.on("timeout",()=>q.destroy(Error("API timeout")));q.on("error",reject)})}
-function unwrap(x){if(Array.isArray(x))return x;if(!x||typeof x!=="object")return[];for(const k of ["data","sessions","items","result","rows"]){if(Array.isArray(x[k]))return x[k];if(x[k]&&typeof x[k]==="object")for(const n of ["data","sessions","items","rows"])if(Array.isArray(x[k][n]))return x[k][n]}return[]}
+function unwrap(x){
+ // API LC79 thực tế trả về: { "list": [{ id, _id, resultTruyenThong, dices, point }] }
+ if(Array.isArray(x))return x;
+ if(!x||typeof x!=="object")return[];
+ if(Array.isArray(x.list))return x.list;
+ for(const k of ["data","sessions","items","result","rows"]){
+  if(Array.isArray(x[k]))return x[k];
+  if(x[k]&&typeof x[k]==="object"){
+   if(Array.isArray(x[k].list))return x[k].list;
+   for(const n of ["data","sessions","items","rows"])
+    if(Array.isArray(x[k][n]))return x[k][n];
+  }
+ }
+ return[];
+}
 function normalize(x,i){
  const d0=x.dices??x.dice??x.xuc_xac??x.xucXac??x.dice_values,d=Array.isArray(d0)?d0.map(Number):[];
  const sum=Number(x.point??x.total??x.tong??(d.length===3?d.reduce((a,b)=>a+b,0):NaN));
